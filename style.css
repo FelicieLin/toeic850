@@ -1,0 +1,94 @@
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --red: #dc2626;
+  --gray: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --gray: #334155;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+header {
+  background: var(--blue);
+  color: #fff;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 20px; }
+#progress { font-size: 13px; opacity: .85; margin-top: 4px; }
+
+nav { display: flex; background: var(--card); position: sticky; top: 0; z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.tab { flex: 1; padding: 12px 0; border: 0; background: none; color: var(--muted); font-size: 15px; border-bottom: 3px solid transparent; }
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+main { max-width: 520px; margin: 0 auto; padding: 16px; }
+.view { display: none; }
+.view.active { display: block; }
+
+.filters { display: flex; gap: 8px; margin-bottom: 14px; }
+.filter { flex: 1; padding: 8px; border-radius: 999px; border: 1px solid var(--gray); background: var(--card); color: var(--text); font-size: 14px; }
+.filter.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  min-height: 240px;
+  padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  cursor: pointer;
+  user-select: none;
+}
+.card.static { cursor: default; min-height: 150px; }
+.card .back { display: none; }
+.card.flipped .front { display: none; }
+.card.flipped .back { display: block; }
+.word { font-size: 34px; font-weight: 700; word-break: break-word; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
+.pos { color: var(--blue); font-weight: 600; }
+.meaning { font-size: 24px; font-weight: 600; margin: 8px 0 14px; }
+.example { color: var(--muted); font-size: 15px; line-height: 1.5; font-style: italic; }
+.counter { text-align: center; color: var(--muted); font-size: 13px; margin: 10px 0; }
+
+.actions { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+button { font-family: inherit; cursor: pointer; }
+.round { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--card); font-size: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.08); color: var(--text); }
+.round.small { width: 42px; height: 42px; font-size: 18px; margin-top: 10px; }
+.big { flex: 1; width: 100%; padding: 15px; border: 0; border-radius: 14px; font-size: 17px; font-weight: 600; margin-top: 12px; }
+.big.green { background: var(--green); color: #fff; }
+.big.blue { background: var(--blue); color: #fff; }
+.big.gray { background: var(--gray); color: var(--text); }
+
+.score { text-align: center; color: var(--muted); margin-bottom: 12px; }
+.choices { display: grid; gap: 10px; margin-top: 16px; }
+.choice { padding: 15px; border-radius: 12px; border: 2px solid var(--gray); background: var(--card); color: var(--text); font-size: 16px; text-align: left; }
+.choice.correct { border-color: var(--green); background: rgba(22,163,74,.15); }
+.choice.wrong { border-color: var(--red); background: rgba(220,38,38,.15); }
+
+#search { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--gray); background: var(--card); color: var(--text); font-size: 16px; }
+#wordList { list-style: none; padding: 0; margin: 12px 0; }
+#wordList li { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+#wordList .info { flex: 1; min-width: 0; }
+#wordList .en { font-weight: 600; }
+#wordList .zh { color: var(--muted); font-size: 14px; }
+#wordList .known { color: var(--green); font-size: 13px; }
+#wordList button { border: 0; background: none; font-size: 20px; color: var(--text); }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
