@@ -1,9 +1,9 @@
 // ===== 學習進度（存在手機瀏覽器裡） =====
 const STORE_KEY = "toeic850-progress";
-let state = { known: [], star: [] };
+let state = { known: [], star: [], levels: {}, listen: true };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-  if (saved) state = { known: saved.known || [], star: saved.star || [] };
+  if (saved) state = { ...state, ...saved };
 } catch (e) {}
 
 function save() {
@@ -52,6 +52,7 @@ document.querySelectorAll(".tab").forEach((btn) => {
     $(btn.dataset.view).classList.add("active");
     if (btn.dataset.view === "list") renderList();
     if (btn.dataset.view === "cards") buildDeck();
+    if (btn.dataset.view === "levels") renderLevels();
   };
 });
 
@@ -121,42 +122,212 @@ document.querySelectorAll(".filter").forEach((btn) => {
   };
 });
 
-// ===== 測驗 =====
-let qRight = 0, qTotal = 0, qCurrent = null;
+// ===== 關卡 =====
+const PER_LEVEL = 10;
+const LEVEL_COUNT = Math.ceil(WORDS.length / PER_LEVEL);
+const levelWords = (i) => WORDS.slice(i * PER_LEVEL, (i + 1) * PER_LEVEL);
+const starText = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 
-function nextQuestion() {
-  qCurrent = WORDS[Math.floor(Math.random() * WORDS.length)];
-  const wrongs = shuffle(WORDS.filter((w) => w !== qCurrent)).slice(0, 3);
-  const options = shuffle([qCurrent, ...wrongs]);
-  $("qWord").textContent = qCurrent[0];
-  $("qNext").hidden = true;
-  const box = $("qChoices");
+function renderLevels() {
+  const grid = $("levelGrid");
+  grid.innerHTML = "";
+  for (let i = 0; i < LEVEL_COUNT; i++) {
+    const best = state.levels[i] || 0;
+    const b = document.createElement("button");
+    b.className = "levelBtn" + (best ? " done" : "");
+    b.innerHTML = `<span class="lbl">第</span><span class="num">${i + 1}</span><span class="lbl">關</span><span class="stars">${best ? starText(best) : ""}</span>`;
+    b.onclick = () => startLevel(i);
+    grid.appendChild(b);
+  }
+}
+
+// 題型：1 看英文選中文　2 看中文選英文　3 聽發音選中文　4 看中文聽 ABC 選發音
+let play = null;
+
+function startLevel(i) {
+  const words = levelWords(i);
+  const types = state.listen ? [1, 2, 3, 4] : [1, 2];
+  let queue = [];
+  words.forEach((w) => {
+    shuffle(types).slice(0, 2).forEach((t) => queue.push({ w, t }));
+  });
+  queue = shuffle(queue);
+  // 盡量避免同一個字連續出現
+  for (let k = 1; k < queue.length; k++) {
+    if (queue[k].w === queue[k - 1].w) {
+      const j = queue.findIndex((q, idx) => idx > k && q.w !== queue[k].w);
+      if (j > -1) [queue[k], queue[j]] = [queue[j], queue[k]];
+    }
+  }
+  play = { level: i, words, queue, done: 0, wrong: new Set(), current: null, answered: false };
+  $("pTitle").textContent = `第 ${i + 1} 關`;
+  const bar = $("pBar"); // 進度條直接歸零，不要倒退動畫
+  bar.style.transition = "none";
+  bar.style.width = "0";
+  void bar.offsetWidth;
+  bar.style.transition = "";
+  $("pQuestion").hidden = false;
+  $("pResult").hidden = true;
+  $("play").hidden = false;
+  document.body.style.overflow = "hidden";
+  nextQ();
+}
+
+function closePlay() {
+  $("play").hidden = true;
+  document.body.style.overflow = "";
+  speechSynthesis && speechSynthesis.cancel();
+  renderLevels();
+}
+
+function pickOptions(target) {
+  let pool = play.words.filter((w) => w !== target);
+  if (pool.length < 2) pool = WORDS.filter((w) => w !== target);
+  return shuffle([target, ...shuffle(pool).slice(0, 2)]);
+}
+
+function nextQ() {
+  if (play.queue.length === 0) return showResult();
+  let q = play.queue.shift();
+  // 關掉聽力後，把聽力題換成文字題
+  if (!state.listen && q.t > 2) q = { w: q.w, t: q.t === 3 ? 1 : 2 };
+  play.current = q;
+  play.answered = false;
+  const [en, , zh] = q.w;
+  const total = play.done + play.queue.length + 1;
+  $("pBar").style.width = (play.done / total) * 100 + "%";
+  $("pHeart").className = "heart" + (state.star.includes(en) ? " on" : "");
+  $("pHeart").textContent = state.star.includes(en) ? "♥" : "♡";
+  $("pFeedback").hidden = true;
+  $("pUnsure").hidden = false;
+
+  const prompt = $("pPrompt");
+  const audioRow = $("pAudioRow");
+  const box = $("pChoices");
+  prompt.className = "prompt";
+  audioRow.innerHTML = "";
   box.innerHTML = "";
-  options.forEach((opt) => {
+  const opts = pickOptions(q.w);
+  q.opts = opts;
+
+  const addChoice = (label, idx) => {
     const b = document.createElement("button");
     b.className = "choice";
-    b.textContent = opt[2];
-    b.onclick = () => answer(b, opt);
+    b.textContent = label;
+    b.dataset.idx = idx;
+    b.onclick = () => answerQ(idx);
     box.appendChild(b);
-  });
+  };
+  const audioBtn = (word, label, big) => {
+    const b = document.createElement("button");
+    b.className = "audioBtn" + (big ? " big" : "");
+    b.innerHTML = `<span>🔊</span>${label ? `<span>${label}</span>` : ""}`;
+    b.onclick = () => {
+      document.querySelectorAll(".audioBtn").forEach((x) => x.classList.remove("playing"));
+      b.classList.add("playing");
+      speak(word);
+    };
+    audioRow.appendChild(b);
+    return b;
+  };
+
+  if (q.t === 1) {
+    prompt.textContent = en;
+    audioBtn(en);
+    opts.forEach((o, i) => addChoice(o[2], i));
+    speak(en);
+  } else if (q.t === 2) {
+    prompt.textContent = zh;
+    prompt.classList.add("zh");
+    opts.forEach((o, i) => addChoice(o[0], i));
+  } else if (q.t === 3) {
+    prompt.textContent = "";
+    audioBtn(en, "", true).click();
+    opts.forEach((o, i) => addChoice(o[2], i));
+  } else {
+    prompt.textContent = zh;
+    prompt.classList.add("zh");
+    const L = ["A", "B", "C"];
+    opts.forEach((o, i) => audioBtn(o[0], L[i]));
+    opts.forEach((o, i) => addChoice(L[i], i));
+  }
 }
 
-function answer(btn, opt) {
-  if (!$("qNext").hidden) return; // 已作答
-  qTotal++;
-  const ok = opt === qCurrent;
-  if (ok) qRight++;
-  else toggle("star", qCurrent[0], true); // 答錯自動加入收藏
-  btn.classList.add(ok ? "correct" : "wrong");
-  [...$("qChoices").children].forEach((b) => {
-    if (b.textContent === qCurrent[2]) b.classList.add("correct");
+function answerQ(idx) {
+  if (play.answered) return;
+  play.answered = true;
+  const q = play.current;
+  const right = q.opts.indexOf(q.w);
+  const ok = idx === right;
+  [...$("pChoices").children].forEach((b) => {
+    const i = Number(b.dataset.idx);
+    if (i === right) b.classList.add("correct");
+    else if (i === idx) b.classList.add("wrong");
   });
-  $("qScore").textContent = `答對 ${qRight} / ${qTotal}` + (ok ? "" : "（錯的字已加入收藏⭐）");
-  $("qNext").hidden = false;
-  speak(qCurrent[0]);
+  if (ok) {
+    play.done++;
+  } else {
+    play.wrong.add(q.w);
+    toggle("star", q.w[0], true); // 答錯自動收藏
+    // 這關後面再考一次（換成看英文選中文）
+    play.queue.push({ w: q.w, t: 1 });
+  }
+  const [en, p, zh, ex] = q.w;
+  const t = $("pFbTitle");
+  t.textContent = ok ? "答對了！🎉" : idx === -1 ? "沒關係，記一下 👇" : "答錯了，這題等一下會再考";
+  t.className = "fbTitle " + (ok ? "ok" : "bad");
+  $("pFbEn").textContent = en;
+  $("pFbZh").textContent = `${p} ${zh}`;
+  $("pFbEx").textContent = ex;
+  $("pUnsure").hidden = true;
+  $("pFeedback").hidden = false;
+  $("pHeart").className = "heart" + (state.star.includes(en) ? " on" : "");
+  $("pHeart").textContent = state.star.includes(en) ? "♥" : "♡";
+  speak(en);
+  $("pFeedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-$("qNext").onclick = nextQuestion;
-$("qSpeak").onclick = () => qCurrent && speak(qCurrent[0]);
+
+function showResult() {
+  $("pBar").style.width = "100%";
+  const wrongCount = play.wrong.size;
+  const stars = wrongCount === 0 ? 3 : wrongCount <= 2 ? 2 : 1;
+  state.levels[play.level] = Math.max(state.levels[play.level] || 0, stars);
+  save();
+  $("pQuestion").hidden = true;
+  $("pResult").hidden = false;
+  $("rEmoji").textContent = stars === 3 ? "🏆" : stars === 2 ? "🎉" : "💪";
+  $("rTitle").textContent = `第 ${play.level + 1} 關完成！ ${starText(stars)}`;
+  $("rScore").textContent = wrongCount === 0 ? "全部答對，太厲害了！" : `有 ${wrongCount} 個字答錯過（已加入收藏 ⭐）`;
+  $("rWrong").innerHTML = wrongCount
+    ? `<div class="wrongList">${[...play.wrong].map((w) => `<div><b>${w[0]}</b>　${w[2]}</div>`).join("")}</div>`
+    : "";
+  $("rNext").hidden = play.level + 1 >= LEVEL_COUNT;
+}
+
+$("pUnsure").onclick = () => answerQ(-1);
+$("pNext").onclick = nextQ;
+$("pClose").onclick = () => {
+  if ($("pResult").hidden && !confirm("確定要離開這一關嗎？進度不會保存。")) return;
+  closePlay();
+};
+$("pHeart").onclick = () => {
+  const en = play.current.w[0];
+  toggle("star", en);
+  $("pHeart").className = "heart" + (state.star.includes(en) ? " on" : "");
+  $("pHeart").textContent = state.star.includes(en) ? "♥" : "♡";
+};
+$("pFbSpeak").onclick = () => speak(play.current.w[0]);
+function updateEar() {
+  $("pEar").classList.toggle("off", !state.listen);
+}
+$("pEar").onclick = () => {
+  state.listen = !state.listen;
+  save();
+  updateEar();
+  alert(state.listen ? "已開啟聽力題 🎧" : "已關閉聽力題（不方便出聲時使用）");
+};
+$("rNext").onclick = () => startLevel(play.level + 1);
+$("rBack").onclick = closePlay;
 
 // ===== 單字表 =====
 function renderList() {
@@ -188,8 +359,8 @@ function renderList() {
 }
 $("search").oninput = renderList;
 $("btnReset").onclick = () => {
-  if (confirm("確定要清除所有「已記住」和「收藏」紀錄嗎？")) {
-    state = { known: [], star: [] };
+  if (confirm("確定要清除所有「已記住」、「收藏」和關卡紀錄嗎？")) {
+    state = { known: [], star: [], levels: {}, listen: state.listen };
     save();
     renderList();
   }
@@ -198,7 +369,8 @@ $("btnReset").onclick = () => {
 // ===== 啟動 =====
 updateProgress();
 buildDeck();
-nextQuestion();
+renderLevels();
+updateEar();
 
 // 離線也能用（PWA）
 if ("serviceWorker" in navigator) {

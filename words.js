@@ -102,4 +102,15 @@ const WORDS = [
   ["vendor", "n.", "供應商；小販", "We are looking for a new vendor for office supplies."],
   ["verify", "v.", "核實；驗證", "Please verify your email address."],
   ["warranty", "n.", "保固；保證書", "The laptop comes with a two-year warranty."],
+  // ---- 從練習截圖加入 ----
+  ["beneficiary", "n.", "受益人", "She was named the beneficiary of the insurance policy."],
+  ["corrective", "adj.", "改正的；矯正的", "The manager took corrective action to fix the problem."],
+  ["emblem", "n.", "象徵；徽章", "The eagle is the emblem of the company."],
+  ["hack", "v.", "砍；劈；駭入", "He hacked the branches off the tree."],
+  ["keynote", "n.", "基調；主旨", "The CEO delivered the keynote speech at the conference."],
+  ["null", "adj.", "無效力的", "The contract was declared null and void."],
+  ["prodigy", "n.", "天才；奇才", "The young pianist is considered a prodigy."],
+  ["stifle", "v.", "使窒息；壓抑", "Strict rules can stifle creativity."],
+  ["tequila", "n.", "龍舌蘭酒", "The bar offers a wide selection of tequila."],
+  ["wither", "v.", "枯萎；凋謝", "The flowers withered in the heat."],
 ];

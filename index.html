@@ -19,14 +19,20 @@
   </header>
 
   <nav>
-    <button class="tab active" data-view="cards">📇 字卡</button>
-    <button class="tab" data-view="quiz">✏️ 測驗</button>
+    <button class="tab active" data-view="levels">🗺️ 關卡</button>
+    <button class="tab" data-view="cards">📇 字卡</button>
     <button class="tab" data-view="list">📋 單字表</button>
   </nav>
 
   <main>
+    <!-- 關卡 -->
+    <section id="levels" class="view active">
+      <p class="levelHint">每關 10 個單字，4 種題型輪流考</p>
+      <div id="levelGrid" class="levelGrid"></div>
+    </section>
+
     <!-- 字卡 -->
-    <section id="cards" class="view active">
+    <section id="cards" class="view">
       <div class="filters">
         <button class="filter active" data-filter="todo">未記住</button>
         <button class="filter" data-filter="star">⭐ 收藏</button>
@@ -54,17 +60,6 @@
       </div>
     </section>
 
-    <!-- 測驗 -->
-    <section id="quiz" class="view">
-      <div class="score" id="qScore">答對 0 / 0</div>
-      <div class="card static">
-        <div class="word" id="qWord"></div>
-        <button id="qSpeak" class="round small">🔊</button>
-      </div>
-      <div id="qChoices" class="choices"></div>
-      <button id="qNext" class="big blue" hidden>下一題 →</button>
-    </section>
-
     <!-- 單字表 -->
     <section id="list" class="view">
       <input id="search" type="search" placeholder="搜尋英文或中文…">
@@ -72,6 +67,42 @@
       <button id="btnReset" class="big gray">重設學習進度</button>
     </section>
   </main>
+
+  <!-- 關卡練習畫面（全螢幕） -->
+  <div id="play" class="play" hidden>
+    <div class="playTop">
+      <button id="pClose" class="iconBtn" aria-label="離開">✕</button>
+      <div class="playTitle" id="pTitle"></div>
+      <button id="pEar" class="iconBtn" aria-label="聽力題開關">🎧</button>
+    </div>
+    <div class="bar"><div id="pBar" class="barFill"></div></div>
+
+    <div id="pQuestion">
+      <div class="qcard">
+        <button id="pHeart" class="heart" aria-label="收藏">♡</button>
+        <div id="pPrompt" class="prompt"></div>
+        <div id="pAudioRow" class="audioRow"></div>
+      </div>
+      <div id="pChoices" class="choices"></div>
+      <button id="pUnsure" class="unsure">我不確定</button>
+      <div id="pFeedback" class="feedback" hidden>
+        <div id="pFbTitle" class="fbTitle"></div>
+        <div class="fbWord"><span id="pFbEn"></span> <button id="pFbSpeak" class="miniSpeak">🔊</button></div>
+        <div id="pFbZh" class="fbZh"></div>
+        <div id="pFbEx" class="fbEx"></div>
+        <button id="pNext" class="big blue">繼續</button>
+      </div>
+    </div>
+
+    <div id="pResult" class="result" hidden>
+      <div class="resultEmoji" id="rEmoji"></div>
+      <h2 id="rTitle"></h2>
+      <div id="rScore" class="rScore"></div>
+      <div id="rWrong"></div>
+      <button id="rNext" class="big blue">下一關 →</button>
+      <button id="rBack" class="big gray">回關卡列表</button>
+    </div>
+  </div>
 
   <script src="words.js"></script>
   <script src="app.js"></script>
