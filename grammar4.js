@@ -39,7 +39,7 @@ GRAMMAR.push(
   { c: "修飾關係", q: "Ms. Lee found the time management workshop extremely ____.",
     zh: "李小姐覺得時間管理研習會非常＿＿＿。",
     o: [["use", "使用（動詞；名詞）"], ["usefully", "有用地（副詞）"], ["usefulness", "有用（名詞）"], ["useful", "有用的（形容詞）"]], a: 3,
-    why: "find + 受詞 + 形容詞（覺得某物…），形容詞是用來描述受詞 workshop 的補語；前面的 extremely 是副詞，修飾這個形容詞，選 (D) useful。(B) 副詞不能當受詞補語；(A)(C) 不能被 extremely 修飾。" },
+    why: "find + 受詞 + 形容詞（覺得某物…），空格是用來描述受詞 workshop「怎麼樣」的補語，補語要用形容詞，選 (D) useful；前面的 extremely 是副詞，修飾的是 useful。⚠️ 陷阱：副詞雖然可以修飾副詞，但要先看空格本身的角色。如果填 (B) usefully，extremely usefully 就要再去修飾動詞 found，意思會變成「很有用地『找到』研習會」，語意不通。比較：She worked extremely efficiently. → efficiently 修飾動詞 worked，所以這裡用副詞才正確。(A)(C) 不能被 extremely 修飾。" },
   { c: "修飾關係", q: "The two proposals are ____ different in their approach to reducing costs.",
     zh: "這兩份提案在降低成本的做法上＿＿＿不同。",
     o: [["complete", "完整的（形容詞）"], ["completion", "完成（名詞）"], ["completely", "完全地（副詞）"], ["completed", "完成的（過去分詞）"]], a: 2,
