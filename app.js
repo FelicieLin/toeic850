@@ -348,81 +348,159 @@ function renderGMenu() {
   add("🎲 綜合練習", `從全部 ${GRAMMAR.length} 題隨機抽 10 題`, GRAMMAR, "wide");
   const wrongPool = GRAMMAR.filter((g) => state.gWrong.includes(g.q));
   add("❌ 錯題複習", wrongPool.length ? `${wrongPool.length} 題答錯過，答對就會移除` : "目前沒有錯題", wrongPool, "wrongs");
+  PASSAGES.forEach((p) => {
+    const b = document.createElement("button");
+    b.className = "gCat wide p6";
+    b.innerHTML = `<b>📄 Part 6：${p.title}</b><small>短文填空 ${p.qs.length} 題（含句子插入題）</small>`;
+    b.onclick = () => startPassage(p);
+    box.appendChild(b);
+  });
   G_CATS.forEach((c) => {
     const pool = GRAMMAR.filter((g) => g.c === c);
     add(c, `${pool.length} 題`, pool);
   });
 }
 
+// Part 5：一回抽 10 題；Part 6：一篇文章 4 題
 function startGrammar(pool, label) {
-  gRun = { list: shuffle(pool).slice(0, 10), i: 0, right: 0, label };
+  gRun = { mode: "p5", items: shuffle(pool).slice(0, 10), i: 0, right: 0, label, picks: [] };
+  openGPlay();
+}
+function startPassage(p) {
+  gRun = { mode: "p6", passage: p, items: p.qs, i: 0, right: 0, label: p.title, picks: [] };
+  openGPlay();
+}
+function openGPlay() {
   $("gMenu").hidden = true;
   $("gResult").hidden = true;
   $("gPlay").hidden = false;
   showG();
 }
 
-function showG() {
-  const g = gRun.list[gRun.i];
-  // 選項也打亂，記住正確答案的新位置
-  const order = shuffle([0, 1, 2, 3]);
-  gRun.order = order;
-  gRun.answered = false;
-  $("gCount").textContent = `第 ${gRun.i + 1} / ${gRun.list.length} 題`;
-  $("gTag").textContent = g.c;
-  $("gBar").style.width = (gRun.i / gRun.list.length) * 100 + "%";
-  $("gQ").innerHTML = g.q.replace("____", '<span class="blank">____</span>');
-  $("gFeedback").hidden = true;
-  const box = $("gChoices");
+// 把文章裡的 {1}{2}… 換成空格或已填入的答案
+function passageHTML(p, picks, cur, showFill) {
+  return p.en
+    .replace(/\{(\d)\}/g, (_, n) => {
+      const k = Number(n) - 1, q = p.qs[k];
+      if (showFill && picks[k] !== undefined) {
+        const cls = picks[k] === q.a ? "ok" : "bad";
+        return `<span class="fill ${cls}">${q.o[q.a][0]}</span>`;
+      }
+      return `<span class="blank${k === cur ? " cur" : ""}">(${n})</span>`;
+    })
+    .replace(/\n/g, "<br>");
+}
+const zhPassage = (p) => p.zh.replace(/\{(\d)\}/g, "＿($1)＿").replace(/\n/g, "<br>");
+
+function renderOpts(box, item, picked) {
   box.innerHTML = "";
-  order.forEach((orig, pos) => {
+  item.o.forEach(([t, m], i) => {
     const b = document.createElement("button");
-    b.className = "choice";
-    b.innerHTML = `<b>(${"ABCD"[pos]})</b>${g.o[orig]}`;
-    b.onclick = () => answerG(pos);
+    b.className = "opt";
+    let mark = "";
+    if (picked !== undefined) {
+      b.disabled = true;
+      if (i === item.a) { b.classList.add("right"); mark = "<span>✓</span>"; }
+      else if (i === picked) { b.classList.add("picked"); mark = "<span>✕</span>"; }
+    }
+    b.innerHTML = `<span class="mark">${mark}</span><span class="letter">${"ABCD"[i]}</span>` +
+      `<span class="txt">${t}${picked !== undefined ? `<small>${m}</small>` : ""}</span>`;
+    if (picked === undefined) b.onclick = () => answerG(i);
     box.appendChild(b);
   });
+}
+
+function showG() {
+  const item = gRun.items[gRun.i];
+  const n = gRun.items.length;
+  gRun.answered = false;
+  $("gCount").textContent = `第 ${gRun.i + 1} / ${n} 題`;
+  $("gTag").textContent = gRun.mode === "p5" ? item.c : item.s ? "句子插入" : "Part 6";
+  $("gBar").style.width = (gRun.i / n) * 100 + "%";
+  if (gRun.mode === "p5") {
+    $("gPassage").hidden = true;
+    $("gQ").innerHTML = item.q.replace("____", '<span class="blank">　</span>');
+  } else {
+    const pass = $("gPassage");
+    pass.hidden = false;
+    pass.innerHTML = passageHTML(gRun.passage, gRun.picks, gRun.i, true);
+    const cur = pass.querySelector(".blank.cur");
+    if (cur) pass.scrollTop = cur.offsetTop - pass.offsetTop - 60;
+    $("gQ").textContent = item.s ? `選出最適合放進空格 (${gRun.i + 1}) 的句子` : `空格 (${gRun.i + 1}) 應填入：`;
+  }
+  $("gZh").hidden = true;
+  $("gWhy").hidden = true;
+  $("gBottom").hidden = true;
+  renderOpts($("gChoices"), item);
+  window.scrollTo(0, 0);
 }
 
 function answerG(pos) {
   if (gRun.answered) return;
   gRun.answered = true;
-  const g = gRun.list[gRun.i];
-  const rightPos = gRun.order.indexOf(g.a);
-  const ok = pos === rightPos;
-  [...$("gChoices").children].forEach((b, i) => {
-    if (i === rightPos) b.classList.add("correct");
-    else if (i === pos) b.classList.add("wrong");
-  });
-  const wi = state.gWrong.indexOf(g.q);
-  if (ok) {
-    gRun.right++;
-    if (wi > -1) state.gWrong.splice(wi, 1); // 錯題答對就移除
-  } else if (wi === -1) {
-    state.gWrong.push(g.q);
+  const item = gRun.items[gRun.i];
+  const ok = pos === item.a;
+  gRun.picks[gRun.i] = pos;
+  if (ok) gRun.right++;
+  renderOpts($("gChoices"), item, pos);
+
+  if (gRun.mode === "p5") {
+    const wi = state.gWrong.indexOf(item.q);
+    if (ok && wi > -1) state.gWrong.splice(wi, 1); // 錯題答對就移除
+    if (!ok && wi === -1) state.gWrong.push(item.q);
+    save();
+    $("gQ").innerHTML = item.q.replace("____", `<span class="fill ${ok ? "ok" : "bad"}">${item.o[item.a][0]}</span>`);
+    $("gZh").textContent = item.zh;
+    $("gZh").hidden = false;
+  } else {
+    $("gPassage").innerHTML = passageHTML(gRun.passage, gRun.picks, -1, true);
   }
-  save();
-  $("gFbTitle").textContent = ok ? "答對了！🎉" : `答錯了，正確答案是 (${"ABCD"[rightPos]}) ${g.o[g.a]}`;
-  $("gFbTitle").className = "fbTitle " + (ok ? "ok" : "bad");
-  $("gQ").innerHTML = g.q.replace("____", `<span class="blank">${g.o[g.a]}</span>`);
-  $("gFbZh").textContent = g.zh;
-  $("gFbWhy").textContent = "💡 " + g.why;
-  $("gNext").textContent = gRun.i + 1 < gRun.list.length ? "下一題" : "看結果";
-  $("gFeedback").hidden = false;
-  $("gFeedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("gWhyText").textContent = item.why;
+  $("gWhy").hidden = false;
+  $("gToggle").textContent = "隱藏詳解";
+  $("gBottom").className = "gBottom" + (ok ? "" : " bad");
+  $("gMsg").textContent = ok ? "耶！答對了！👏" : "哎呀！答錯囉！";
+  $("gNext").textContent = gRun.i + 1 < gRun.items.length ? "下一題" : "看結果";
+  $("gBottom").hidden = false;
 }
+
+$("gToggle").onclick = () => {
+  const hide = !$("gWhy").hidden;
+  $("gWhy").hidden = hide;
+  if (gRun.mode === "p5") $("gZh").hidden = hide;
+  [...$("gChoices").querySelectorAll("small")].forEach((s) => (s.style.display = hide ? "none" : ""));
+  $("gToggle").textContent = hide ? "顯示詳解" : "隱藏詳解";
+};
 
 $("gNext").onclick = () => {
   gRun.i++;
-  if (gRun.i < gRun.list.length) return showG();
+  if (gRun.i < gRun.items.length) return showG();
+  $("gBottom").hidden = true;
   $("gPlay").hidden = true;
   $("gResult").hidden = false;
-  const n = gRun.list.length, r = gRun.right;
+  window.scrollTo(0, 0);
+  const n = gRun.items.length, r = gRun.right;
   $("gEmoji").textContent = r === n ? "🏆" : r >= n * 0.8 ? "🎉" : "💪";
   $("gResTitle").textContent = `答對 ${r} / ${n} 題`;
-  $("gResText").textContent = r === n ? "全對！文法很穩" : "答錯的題目已經放進「錯題複習」";
+  if (gRun.mode === "p5") {
+    $("gResText").textContent = r === n ? "全對！文法很穩" : "答錯的題目已經放進「錯題複習」";
+    $("gReview").innerHTML = "";
+  } else {
+    // Part 6 詳解：完整文章、翻譯、每題解說
+    const p = gRun.passage;
+    $("gResText").textContent = "下面是完整文章和每一題的詳解";
+    let html = `<div class="reviewPassage"><b>原文</b><br>${passageHTML(p, gRun.picks, -1, true)}</div>` +
+      `<div class="reviewPassage"><b>中文翻譯</b><br>${zhPassage(p)}</div>`;
+    p.qs.forEach((q, k) => {
+      html += `<div class="reviewItem"><h3>題目 ${k + 1}</h3><div class="opts" id="rv${k}"></div>` +
+        `<div class="whyBox"><div class="whyTitle">解說</div>${q.why}</div></div>`;
+    });
+    $("gReview").innerHTML = html;
+    p.qs.forEach((q, k) => renderOpts($("rv" + k), q, gRun.picks[k]));
+  }
 };
 $("gAgain").onclick = () => {
+  if (gRun.mode === "p6") return startPassage(gRun.passage);
   const pool = gRun.label.includes("錯題") ? GRAMMAR.filter((g) => state.gWrong.includes(g.q))
     : gRun.label.includes("綜合") ? GRAMMAR : GRAMMAR.filter((g) => g.c === gRun.label);
   if (pool.length === 0) return $("gBack").onclick();
@@ -431,6 +509,7 @@ $("gAgain").onclick = () => {
 $("gBack").onclick = $("gQuit").onclick = () => {
   $("gPlay").hidden = true;
   $("gResult").hidden = true;
+  $("gBottom").hidden = true;
   $("gMenu").hidden = false;
   renderGMenu();
 };

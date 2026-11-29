@@ -166,14 +166,55 @@ button { font-family: inherit; cursor: pointer; }
 .gCat small { color: var(--muted); font-size: 12px; }
 .gCat.wide { grid-column: span 2; background: var(--blue); color: #fff; }
 .gCat.wide small { color: rgba(255,255,255,.8); }
+.gCat.p6 { background: #0f766e; }
 .gCat.wrongs { grid-column: span 2; border: 2px solid #f43f5e; }
 .gCat:disabled { opacity: .45; }
 .gTop { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .gTag { margin-left: auto; background: var(--gray); color: var(--text); border-radius: 99px; padding: 3px 10px; font-size: 12px; }
-.qcard.gq { min-height: 0; padding: 22px 18px; align-items: stretch; }
-.gSentence { font-size: 19px; line-height: 1.6; }
-.gSentence .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--blue); color: var(--blue); font-weight: 700; text-align: center; }
-.gfb { text-align: left; }
-.gWhy { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 15px; line-height: 1.6; }
-#gChoices .choice { text-align: left; }
-#gChoices .choice b { color: var(--muted); margin-right: 8px; }
+.gSentence { font-size: 19px; font-weight: 600; line-height: 1.6; margin: 6px 0 4px; }
+.gSentence:empty { display: none; }
+.blank { display: inline-block; min-width: 70px; border-bottom: 2px solid var(--blue); color: var(--blue); font-weight: 700; text-align: center; }
+.blank.cur { background: rgba(37,99,235,.12); border-radius: 4px 4px 0 0; }
+.fill { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.fill.ok { color: #0f766e; }
+.fill.bad { color: var(--red); }
+.gZh { font-size: 16px; font-weight: 600; line-height: 1.6; margin-bottom: 4px; }
+.gZh[hidden] { display: none; }
+
+/* 選項（圓形字母＋文字＋中文） */
+.opts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 8px 0; text-align: left; color: var(--text); }
+.opt .mark { width: 26px; flex: none; display: flex; align-items: center; justify-content: center; }
+.opt .mark span { width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.opt .letter { width: 46px; height: 46px; flex: none; border-radius: 50%; background: #dbeafe; color: #1e3a8a; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.opt .txt { font-size: 17px; line-height: 1.35; }
+.opt .txt small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.opt.right .letter, .opt.right .mark span { background: #0f766e; color: #fff; }
+.opt.picked .letter, .opt.picked .mark span { background: var(--red); color: #fff; }
+.opt:disabled { cursor: default; }
+@media (prefers-color-scheme: dark) { .opt .letter { background: #1e3a8a; color: #dbeafe; } }
+
+.whyBox { margin-top: 14px; background: #fff3e0; color: #3b2a14; border-radius: 16px; padding: 14px 16px; line-height: 1.7; font-size: 15px; }
+.whyBox[hidden] { display: none; }
+.whyTitle { font-weight: 700; margin-bottom: 6px; }
+@media (prefers-color-scheme: dark) { .whyBox { background: #3b2a14; color: #fde7c8; } }
+
+.bottomSpace { height: 140px; }
+.gBottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--card);
+  border-top: 6px solid #0f766e; padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+}
+.gBottom[hidden] { display: none; }
+.gBottom.bad { border-top-color: var(--red); }
+.gBottomRow { display: flex; align-items: center; justify-content: space-between; max-width: 520px; margin: 0 auto 10px; font-size: 16px; }
+.toggleBtn { border: 2px solid currentColor; background: none; border-radius: 12px; padding: 6px 12px; font-size: 15px; font-weight: 600; color: #0f766e; }
+.gBottom.bad .toggleBtn { color: var(--red); }
+.nextBtn { display: block; width: 100%; max-width: 520px; margin: 0 auto; border: 0; border-radius: 16px; padding: 15px; font-size: 17px; font-weight: 700; color: #fff; background: #0f766e; }
+.gBottom.bad .nextBtn { background: var(--red); }
+
+/* Part 6 文章 */
+.passage { background: var(--card); border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.7; max-height: 45vh; overflow-y: auto; margin-bottom: 8px; white-space: normal; }
+.passage[hidden] { display: none; }
+.reviewItem { text-align: left; margin: 16px 0; }
+.reviewItem h3 { font-size: 16px; margin: 0 0 6px; }
+.reviewPassage { text-align: left; background: var(--card); border-radius: 14px; padding: 14px 16px; line-height: 1.7; margin-bottom: 10px; }

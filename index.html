@@ -35,26 +35,29 @@
     <!-- 文法 -->
     <section id="grammar" class="view">
       <div id="gMenu">
-        <p class="levelHint">多益 Part 5 句子填空・每回 10 題</p>
+        <p class="levelHint">Part 5 句子填空・每回 10 題　｜　Part 6 短文填空</p>
         <div id="gCats" class="gCats"></div>
       </div>
       <div id="gPlay" hidden>
         <div class="gTop"><button id="gQuit" class="iconBtn">✕</button><span id="gCount"></span><span id="gTag" class="gTag"></span></div>
         <div class="bar"><div id="gBar" class="barFill"></div></div>
-        <div class="qcard gq"><div id="gQ" class="gSentence"></div></div>
-        <div id="gChoices" class="choices"></div>
-        <div id="gFeedback" class="feedback gfb" hidden>
-          <div id="gFbTitle" class="fbTitle"></div>
-          <div id="gFbZh" class="fbZh"></div>
-          <div id="gFbWhy" class="gWhy"></div>
-          <button id="gNext" class="big blue">下一題</button>
+        <div id="gPassage" class="passage" hidden></div>
+        <div id="gQ" class="gSentence"></div>
+        <div id="gZh" class="gZh" hidden></div>
+        <div id="gChoices" class="opts"></div>
+        <div id="gWhy" class="whyBox" hidden><div class="whyTitle">解說</div><div id="gWhyText"></div></div>
+        <div class="bottomSpace"></div>
+        <div id="gBottom" class="gBottom" hidden>
+          <div class="gBottomRow"><span id="gMsg"></span><button id="gToggle" class="toggleBtn">隱藏詳解</button></div>
+          <button id="gNext" class="nextBtn">下一題</button>
         </div>
       </div>
       <div id="gResult" class="result" hidden>
         <div class="resultEmoji" id="gEmoji"></div>
         <h2 id="gResTitle"></h2>
         <div id="gResText" class="rScore"></div>
-        <button id="gAgain" class="big blue">再來 10 題</button>
+        <div id="gReview"></div>
+        <button id="gAgain" class="big blue">再練一次</button>
         <button id="gBack" class="big gray">回分類選單</button>
       </div>
     </section>
