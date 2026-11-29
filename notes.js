@@ -23,12 +23,13 @@ const NOTES = [
 </ul>
 
 <h4>Part 5 判斷步驟</h4>
+<p>先看空格<b>前後</b>是什麼，再對照下面的位置（粗體 = 空格答案）：</p>
 <ol>
-<li>看空格<b>前後</b>：冠詞／所有格 + ____ + 名詞 → 形容詞</li>
-<li>冠詞／所有格 + ____ + 介系詞或動詞 → 名詞</li>
-<li>句子已經完整（主詞＋動詞＋受詞都有）→ 副詞</li>
-<li>be 動詞 + ____ + 形容詞／分詞 → 副詞</li>
-<li>連綴動詞 + ____（後面沒有東西）→ 形容詞</li>
+<li>冠詞／所有格 + ____ + 名詞 → <b>形容詞</b><br>例：a <b>comprehensive</b> analysis</li>
+<li>冠詞／所有格 + ____ + 介系詞或動詞 → <b>名詞</b><br>例：the <b>construction</b> of the factory／The <b>proposal</b> was rejected.</li>
+<li>句子已經完整（主詞＋動詞＋受詞都有），空格在句尾 → <b>副詞</b><br>例：Please read the instructions <b>carefully</b>.</li>
+<li>be 動詞 + ____ + 形容詞／分詞 → <b>副詞</b><br>例：The campaign was <b>remarkably</b> successful.</li>
+<li>連綴動詞 + ____（後面沒有東西）→ <b>形容詞</b><br>例：The manager seems <b>optimistic</b>.</li>
 </ol>
 
 <h4>用字尾判斷詞性</h4>
@@ -44,14 +45,17 @@ const NOTES = [
   { c: "詞性", t: "詞性判斷", h: `
 <p>詞性題是 Part 5 最大宗，四個選項通常是同一個字的不同詞性，只要看空格的<b>位置</b>就能判斷。</p>
 <table>
-<tr><th>空格位置</th><th>答案</th><th>例子</th></tr>
+<tr><th>空格位置</th><th>答案</th><th>例子（粗體 = 空格）</th></tr>
 <tr><td>冠詞／所有格 + ____ + 名詞</td><td>形容詞</td><td>the company's <b>steady</b> growth</td></tr>
-<tr><td>冠詞／所有格 + ____ + of／動詞</td><td>名詞</td><td>Ms. Chen's <b>attention</b> to detail</td></tr>
+<tr><td>冠詞／所有格 + ____ + 介系詞（of、to…）</td><td>名詞</td><td>the <b>opening</b> of the new branch<br>Ms. Chen's <b>attention</b> to detail</td></tr>
+<tr><td>冠詞／所有格 + ____ + 動詞</td><td>名詞（主詞）</td><td>The <b>proposal</b> was rejected.</td></tr>
 <tr><td>及物動詞 + ____</td><td>名詞（受詞）</td><td>demonstrate <b>proficiency</b></td></tr>
-<tr><td>完整句子 + ____</td><td>副詞</td><td>respond <b>promptly</b></td></tr>
-<tr><td>be + ____ + 形容詞／p.p.</td><td>副詞</td><td>was <b>particularly</b> impressed</td></tr>
-<tr><td>be／seem／remain + ____</td><td>形容詞</td><td>was not financially <b>feasible</b></td></tr>
+<tr><td>主詞 + 不及物動詞 + ____</td><td>副詞</td><td>Mr. Ortiz responded <b>promptly</b>.</td></tr>
+<tr><td>主詞 + 動詞 + 受詞 + ____</td><td>副詞</td><td>Please read the instructions <b>carefully</b>.</td></tr>
+<tr><td>be + ____ + 形容詞／p.p.</td><td>副詞</td><td>The board was <b>particularly</b> impressed.</td></tr>
+<tr><td>be／seem／remain + ____</td><td>形容詞</td><td>Prices will remain <b>stable</b>.</td></tr>
 </table>
+<p>⚠️ 連綴動詞和空格中間可以夾副詞，空格還是填形容詞：<br>It was not financially <b>feasible</b>.（was + not financially + <b>形容詞</b>）</p>
 <p>💡 更完整的修飾規則請看「詞性與修飾關係（總整理）」。</p>` },
 
   { c: "連接詞介系詞", t: "連接詞 vs 介系詞（含片語介系詞）", h: `
@@ -93,7 +97,7 @@ const NOTES = [
 <tr><th>線索</th><th>時態</th></tr>
 <tr><td>yesterday、last week、in 2020、ago</td><td>過去式</td></tr>
 <tr><td>since + 時間點、for + 一段時間、so far、recently</td><td>現在完成式</td></tr>
-<tr><td>before + 過去事件（更早發生）</td><td>過去完成式 had p.p.</td></tr>
+<tr><td>before + 過去事件 → 主要子句比它更早發生<br>例：had worked … before he retired</td><td>過去完成式 had p.p.</td></tr>
 <tr><td>next month、tomorrow、soon</td><td>未來式</td></tr>
 <tr><td>by the time／by the end of + 未來時間</td><td>未來完成式 will have p.p.</td></tr>
 <tr><td>at the moment、currently、now</td><td>現在進行式</td></tr>
