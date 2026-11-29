@@ -215,6 +215,23 @@ button { font-family: inherit; cursor: pointer; }
 /* Part 6 文章 */
 .passage { background: var(--card); border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.7; max-height: 45vh; overflow-y: auto; margin-bottom: 8px; white-space: normal; }
 .passage[hidden] { display: none; }
+/* 文法筆記 */
+.gCat.notes { background: #7c3aed; }
+.noteLink { display: block; margin-top: 10px; border: 0; background: none; padding: 0; color: #7c3aed; font-size: 15px; font-weight: 600; text-decoration: underline; }
+.noteLink[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { .noteLink { color: #c4b5fd; } }
+.note { background: var(--card); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+.note summary { padding: 14px 16px; font-weight: 700; font-size: 16px; cursor: pointer; list-style: none; }
+.note summary::after { content: "＋"; float: right; color: var(--muted); }
+.note[open] summary::after { content: "－"; }
+.note .body { padding: 0 16px 14px; font-size: 15px; line-height: 1.7; }
+.note h4 { margin: 14px 0 6px; font-size: 15px; color: #7c3aed; }
+@media (prefers-color-scheme: dark) { .note h4 { color: #c4b5fd; } }
+.note table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+.note th, .note td { border: 1px solid var(--gray); padding: 6px; text-align: left; vertical-align: top; }
+.note th { background: var(--bg); }
+.note ul, .note ol { padding-left: 20px; margin: 6px 0; }
+.note p { margin: 6px 0; }
 .reviewItem { text-align: left; margin: 16px 0; }
 .reviewItem h3 { font-size: 16px; margin: 0 0 6px; }
 .reviewPassage { text-align: left; background: var(--card); border-radius: 14px; padding: 14px 16px; line-height: 1.7; margin-bottom: 10px; }

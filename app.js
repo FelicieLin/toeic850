@@ -345,6 +345,11 @@ function renderGMenu() {
     b.onclick = () => startGrammar(pool, label);
     box.appendChild(b);
   };
+  const nb = document.createElement("button");
+  nb.className = "gCat wide notes";
+  nb.innerHTML = `<b>📘 文法重點筆記</b><small>${NOTES.length} 篇：詞性與修飾、連接詞與介系詞、時態…</small>`;
+  nb.onclick = () => openNotes();
+  box.appendChild(nb);
   add("🎲 綜合練習", `從全部 ${GRAMMAR.length} 題隨機抽 10 題`, GRAMMAR, "wide");
   const wrongPool = GRAMMAR.filter((g) => state.gWrong.includes(g.q));
   add("❌ 錯題複習", wrongPool.length ? `${wrongPool.length} 題答錯過，答對就會移除` : "目前沒有錯題", wrongPool, "wrongs");
@@ -456,6 +461,13 @@ function answerG(pos) {
     $("gPassage").innerHTML = passageHTML(gRun.passage, gRun.picks, -1, true);
   }
   $("gWhyText").textContent = item.why;
+  // 有對應筆記的分類，顯示「看重點筆記」連結
+  const note = gRun.mode === "p5" ? NOTES.find((n) => n.c === item.c) : null;
+  $("gNoteLink").hidden = !note;
+  if (note) {
+    $("gNoteLink").textContent = `📘 看「${note.t}」重點筆記`;
+    $("gNoteLink").onclick = () => openNotes(note.c);
+  }
   $("gWhy").hidden = false;
   $("gToggle").textContent = "隱藏詳解";
   $("gBottom").className = "gBottom" + (ok ? "" : " bad");
@@ -506,10 +518,44 @@ $("gAgain").onclick = () => {
   if (pool.length === 0) return $("gBack").onclick();
   startGrammar(pool, gRun.label);
 };
+// ===== 文法重點筆記 =====
+let notesFrom = null; // 從哪裡打開筆記（menu 或 play），關閉時回到原處
+function openNotes(cat) {
+  notesFrom = $("gPlay").hidden ? "menu" : "play";
+  if (notesFrom === "play") gRun.scrollY = window.scrollY;
+  $("gMenu").hidden = true;
+  $("gPlay").hidden = true;
+  $("gBottom").hidden = true;
+  $("gNotes").hidden = false;
+  const list = $("gNotesList");
+  list.innerHTML = "";
+  let target = null;
+  NOTES.forEach((n) => {
+    const d = document.createElement("details");
+    d.className = "note";
+    d.innerHTML = `<summary>${n.t}</summary><div class="body">${n.h}</div>`;
+    if (cat && n.c === cat) { d.open = true; target = d; }
+    list.appendChild(d);
+  });
+  // 捲到 ✕ 返回鍵剛好在分頁列下方的位置
+  window.scrollTo(0, Math.max(0, $("gNotes").getBoundingClientRect().top + window.scrollY - 50));
+}
+$("gNotesBack").onclick = () => {
+  $("gNotes").hidden = true;
+  if (notesFrom === "play") {
+    $("gPlay").hidden = false;
+    $("gBottom").hidden = false;
+    window.scrollTo(0, gRun.scrollY || 0);
+  } else {
+    $("gMenu").hidden = false;
+  }
+};
+
 $("gBack").onclick = $("gQuit").onclick = () => {
   $("gPlay").hidden = true;
   $("gResult").hidden = true;
   $("gBottom").hidden = true;
+  $("gNotes").hidden = true;
   $("gMenu").hidden = false;
   renderGMenu();
 };

@@ -45,12 +45,16 @@
         <div id="gQ" class="gSentence"></div>
         <div id="gZh" class="gZh" hidden></div>
         <div id="gChoices" class="opts"></div>
-        <div id="gWhy" class="whyBox" hidden><div class="whyTitle">解說</div><div id="gWhyText"></div></div>
+        <div id="gWhy" class="whyBox" hidden><div class="whyTitle">解說</div><div id="gWhyText"></div><button id="gNoteLink" class="noteLink" hidden></button></div>
         <div class="bottomSpace"></div>
         <div id="gBottom" class="gBottom" hidden>
           <div class="gBottomRow"><span id="gMsg"></span><button id="gToggle" class="toggleBtn">隱藏詳解</button></div>
           <button id="gNext" class="nextBtn">下一題</button>
         </div>
+      </div>
+      <div id="gNotes" hidden>
+        <div class="gTop"><button id="gNotesBack" class="iconBtn" aria-label="返回">✕</button><span>📘 文法重點筆記</span></div>
+        <div id="gNotesList"></div>
       </div>
       <div id="gResult" class="result" hidden>
         <div class="resultEmoji" id="gEmoji"></div>
@@ -139,6 +143,8 @@
   <script src="grammar.js"></script>
   <script src="grammar2.js"></script>
   <script src="grammar3.js"></script>
+  <script src="grammar4.js"></script>
+  <script src="notes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
