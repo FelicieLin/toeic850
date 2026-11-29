@@ -63,10 +63,10 @@ const GRAMMAR = [
     why: "Since + 過去時間點（the merger 合併）表示「從那時到現在」，主要子句要用現在完成式，選 (A) has increased。(B)(D) 時態不合；(C) 分詞不能單獨當主要動詞。" },
 
   // ===== 分詞 =====
-  { c: "分詞", q: "Customers ____ in the loyalty program will receive a 10 percent discount.",
-    zh: "＿＿＿會員方案的顧客可以享 9 折優惠。",
-    o: [["enroll", "註冊；加入（動詞原形）"], ["enrollment", "註冊；入學（名詞）"], ["enrolled", "已註冊的（過去分詞）"], ["enrolling", "正在註冊的（現在分詞）"]], a: 2,
-    why: "句子的主要動詞是 will receive，所以空格不能再放動詞，要放修飾 Customers 的分詞。be enrolled in（已加入、已註冊）是固定用法，Customers enrolled in the program = Customers who are enrolled in the program，選 (C)。(A) 動詞原形不能修飾名詞；(B) 名詞放在這裡沒有功能；(D) enrolling 是「正在辦理加入」，語意不如 (C) 自然。" },
+  { c: "分詞", q: "Customers already ____ in the loyalty program will automatically receive a 10 percent discount.",
+    zh: "已經＿＿＿會員方案的顧客將自動享有 9 折優惠。",
+    o: [["enroll", "註冊；加入（動詞原形）"], ["enrollment", "註冊；入學（名詞）"], ["enrolled", "已註冊的（過去分詞）"], ["enrolls", "註冊（現在式第三人稱單數）"]], a: 2,
+    why: "句子的主要動詞是 will receive，所以空格不能再放動詞，要放修飾 Customers 的分詞。be enrolled in（已加入、已註冊）是固定用法，Customers already enrolled in the program = Customers who are already enrolled in the program，選 (C)。already（已經）也提示是完成的狀態。(A)(D) 是動詞，句子不能有兩個主要動詞；(B) 名詞放在這裡沒有文法功能。" },
   { c: "分詞", q: "The figures ____ in the report were provided by the accounting department.",
     zh: "報告中＿＿＿的數字是由會計部提供的。",
     o: [["include", "包含（動詞原形）"], ["included", "被包含的（過去分詞）"], ["includes", "包含（現在式第三人稱單數）"], ["including", "包括（介系詞；現在分詞）"]], a: 1,
@@ -176,7 +176,7 @@ const GRAMMAR = [
 
   // ===== 主詞動詞一致 =====
   { c: "主詞動詞一致", q: "Each of the applicants ____ required to submit two references.",
-    zh: "每位應徵者都＿＿＿必須提供兩位推薦人。",
+    zh: "每位應徵者都必須（＿＿＿ required）提供兩位推薦人。",
     o: [["are", "是（複數現在式）"], ["were", "是（複數過去式）"], ["is", "是（單數現在式）"], ["be", "是（原形）"]], a: 2,
     why: "主詞是 Each（每一個），of the applicants 只是修飾語。Each 一定當單數，所以用單數動詞，選 (C) is。(A)(B) 是複數；(D) 原形 be 不能當主要動詞。" },
   { c: "主詞動詞一致", q: "The number of customer complaints ____ decreased significantly since the policy change.",
