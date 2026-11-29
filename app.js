@@ -1,6 +1,6 @@
 // ===== 學習進度（存在手機瀏覽器裡） =====
 const STORE_KEY = "toeic850-progress";
-let state = { known: [], star: [], levels: {}, listen: true };
+let state = { known: [], star: [], levels: {}, listen: true, gWrong: [] };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY));
   if (saved) state = { ...state, ...saved };
@@ -53,6 +53,7 @@ document.querySelectorAll(".tab").forEach((btn) => {
     if (btn.dataset.view === "list") renderList();
     if (btn.dataset.view === "cards") buildDeck();
     if (btn.dataset.view === "levels") renderLevels();
+    if (btn.dataset.view === "grammar" && !$("gMenu").hidden) renderGMenu();
   };
 });
 
@@ -329,6 +330,111 @@ $("pEar").onclick = () => {
 $("rNext").onclick = () => startLevel(play.level + 1);
 $("rBack").onclick = closePlay;
 
+// ===== 文法（Part 5） =====
+const G_CATS = [...new Set(GRAMMAR.map((g) => g.c))];
+let gRun = null;
+
+function renderGMenu() {
+  const box = $("gCats");
+  box.innerHTML = "";
+  const add = (label, sub, pool, cls) => {
+    const b = document.createElement("button");
+    b.className = "gCat" + (cls ? " " + cls : "");
+    b.innerHTML = `<b>${label}</b><small>${sub}</small>`;
+    b.disabled = pool.length === 0;
+    b.onclick = () => startGrammar(pool, label);
+    box.appendChild(b);
+  };
+  add("🎲 綜合練習", `從全部 ${GRAMMAR.length} 題隨機抽 10 題`, GRAMMAR, "wide");
+  const wrongPool = GRAMMAR.filter((g) => state.gWrong.includes(g.q));
+  add("❌ 錯題複習", wrongPool.length ? `${wrongPool.length} 題答錯過，答對就會移除` : "目前沒有錯題", wrongPool, "wrongs");
+  G_CATS.forEach((c) => {
+    const pool = GRAMMAR.filter((g) => g.c === c);
+    add(c, `${pool.length} 題`, pool);
+  });
+}
+
+function startGrammar(pool, label) {
+  gRun = { list: shuffle(pool).slice(0, 10), i: 0, right: 0, label };
+  $("gMenu").hidden = true;
+  $("gResult").hidden = true;
+  $("gPlay").hidden = false;
+  showG();
+}
+
+function showG() {
+  const g = gRun.list[gRun.i];
+  // 選項也打亂，記住正確答案的新位置
+  const order = shuffle([0, 1, 2, 3]);
+  gRun.order = order;
+  gRun.answered = false;
+  $("gCount").textContent = `第 ${gRun.i + 1} / ${gRun.list.length} 題`;
+  $("gTag").textContent = g.c;
+  $("gBar").style.width = (gRun.i / gRun.list.length) * 100 + "%";
+  $("gQ").innerHTML = g.q.replace("____", '<span class="blank">____</span>');
+  $("gFeedback").hidden = true;
+  const box = $("gChoices");
+  box.innerHTML = "";
+  order.forEach((orig, pos) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<b>(${"ABCD"[pos]})</b>${g.o[orig]}`;
+    b.onclick = () => answerG(pos);
+    box.appendChild(b);
+  });
+}
+
+function answerG(pos) {
+  if (gRun.answered) return;
+  gRun.answered = true;
+  const g = gRun.list[gRun.i];
+  const rightPos = gRun.order.indexOf(g.a);
+  const ok = pos === rightPos;
+  [...$("gChoices").children].forEach((b, i) => {
+    if (i === rightPos) b.classList.add("correct");
+    else if (i === pos) b.classList.add("wrong");
+  });
+  const wi = state.gWrong.indexOf(g.q);
+  if (ok) {
+    gRun.right++;
+    if (wi > -1) state.gWrong.splice(wi, 1); // 錯題答對就移除
+  } else if (wi === -1) {
+    state.gWrong.push(g.q);
+  }
+  save();
+  $("gFbTitle").textContent = ok ? "答對了！🎉" : `答錯了，正確答案是 (${"ABCD"[rightPos]}) ${g.o[g.a]}`;
+  $("gFbTitle").className = "fbTitle " + (ok ? "ok" : "bad");
+  $("gQ").innerHTML = g.q.replace("____", `<span class="blank">${g.o[g.a]}</span>`);
+  $("gFbZh").textContent = g.zh;
+  $("gFbWhy").textContent = "💡 " + g.why;
+  $("gNext").textContent = gRun.i + 1 < gRun.list.length ? "下一題" : "看結果";
+  $("gFeedback").hidden = false;
+  $("gFeedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$("gNext").onclick = () => {
+  gRun.i++;
+  if (gRun.i < gRun.list.length) return showG();
+  $("gPlay").hidden = true;
+  $("gResult").hidden = false;
+  const n = gRun.list.length, r = gRun.right;
+  $("gEmoji").textContent = r === n ? "🏆" : r >= n * 0.8 ? "🎉" : "💪";
+  $("gResTitle").textContent = `答對 ${r} / ${n} 題`;
+  $("gResText").textContent = r === n ? "全對！文法很穩" : "答錯的題目已經放進「錯題複習」";
+};
+$("gAgain").onclick = () => {
+  const pool = gRun.label.includes("錯題") ? GRAMMAR.filter((g) => state.gWrong.includes(g.q))
+    : gRun.label.includes("綜合") ? GRAMMAR : GRAMMAR.filter((g) => g.c === gRun.label);
+  if (pool.length === 0) return $("gBack").onclick();
+  startGrammar(pool, gRun.label);
+};
+$("gBack").onclick = $("gQuit").onclick = () => {
+  $("gPlay").hidden = true;
+  $("gResult").hidden = true;
+  $("gMenu").hidden = false;
+  renderGMenu();
+};
+
 // ===== 單字表 =====
 function renderList() {
   const q = $("search").value.trim().toLowerCase();
@@ -360,7 +466,7 @@ function renderList() {
 $("search").oninput = renderList;
 $("btnReset").onclick = () => {
   if (confirm("確定要清除所有「已記住」、「收藏」和關卡紀錄嗎？")) {
-    state = { known: [], star: [], levels: {}, listen: state.listen };
+    state = { known: [], star: [], levels: {}, listen: state.listen, gWrong: [] };
     save();
     renderList();
   }
@@ -370,6 +476,7 @@ $("btnReset").onclick = () => {
 updateProgress();
 buildDeck();
 renderLevels();
+renderGMenu();
 updateEar();
 
 // 離線也能用（PWA）

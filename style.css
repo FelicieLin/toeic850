@@ -158,3 +158,22 @@ button { font-family: inherit; cursor: pointer; }
 .rScore { color: var(--muted); margin-bottom: 16px; }
 .wrongList { text-align: left; background: var(--card); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; }
 .wrongList div { padding: 4px 0; }
+
+/* ===== 文法 ===== */
+.gCats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gCat { border: 0; border-radius: 14px; background: var(--card); color: var(--text); padding: 14px 12px; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.gCat b { display: block; font-size: 16px; }
+.gCat small { color: var(--muted); font-size: 12px; }
+.gCat.wide { grid-column: span 2; background: var(--blue); color: #fff; }
+.gCat.wide small { color: rgba(255,255,255,.8); }
+.gCat.wrongs { grid-column: span 2; border: 2px solid #f43f5e; }
+.gCat:disabled { opacity: .45; }
+.gTop { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.gTag { margin-left: auto; background: var(--gray); color: var(--text); border-radius: 99px; padding: 3px 10px; font-size: 12px; }
+.qcard.gq { min-height: 0; padding: 22px 18px; align-items: stretch; }
+.gSentence { font-size: 19px; line-height: 1.6; }
+.gSentence .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--blue); color: var(--blue); font-weight: 700; text-align: center; }
+.gfb { text-align: left; }
+.gWhy { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 15px; line-height: 1.6; }
+#gChoices .choice { text-align: left; }
+#gChoices .choice b { color: var(--muted); margin-right: 8px; }

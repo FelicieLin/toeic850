@@ -20,8 +20,9 @@
 
   <nav>
     <button class="tab active" data-view="levels">🗺️ 關卡</button>
+    <button class="tab" data-view="grammar">📝 文法</button>
     <button class="tab" data-view="cards">📇 字卡</button>
-    <button class="tab" data-view="list">📋 單字表</button>
+    <button class="tab" data-view="list">📋 單字</button>
   </nav>
 
   <main>
@@ -29,6 +30,33 @@
     <section id="levels" class="view active">
       <p class="levelHint">每關 10 個單字，4 種題型輪流考</p>
       <div id="levelGrid" class="levelGrid"></div>
+    </section>
+
+    <!-- 文法 -->
+    <section id="grammar" class="view">
+      <div id="gMenu">
+        <p class="levelHint">多益 Part 5 句子填空・每回 10 題</p>
+        <div id="gCats" class="gCats"></div>
+      </div>
+      <div id="gPlay" hidden>
+        <div class="gTop"><button id="gQuit" class="iconBtn">✕</button><span id="gCount"></span><span id="gTag" class="gTag"></span></div>
+        <div class="bar"><div id="gBar" class="barFill"></div></div>
+        <div class="qcard gq"><div id="gQ" class="gSentence"></div></div>
+        <div id="gChoices" class="choices"></div>
+        <div id="gFeedback" class="feedback gfb" hidden>
+          <div id="gFbTitle" class="fbTitle"></div>
+          <div id="gFbZh" class="fbZh"></div>
+          <div id="gFbWhy" class="gWhy"></div>
+          <button id="gNext" class="big blue">下一題</button>
+        </div>
+      </div>
+      <div id="gResult" class="result" hidden>
+        <div class="resultEmoji" id="gEmoji"></div>
+        <h2 id="gResTitle"></h2>
+        <div id="gResText" class="rScore"></div>
+        <button id="gAgain" class="big blue">再來 10 題</button>
+        <button id="gBack" class="big gray">回分類選單</button>
+      </div>
     </section>
 
     <!-- 字卡 -->
@@ -105,6 +133,7 @@
   </div>
 
   <script src="words.js"></script>
+  <script src="grammar.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
