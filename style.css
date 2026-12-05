@@ -236,3 +236,40 @@ button { font-family: inherit; cursor: pointer; }
 .reviewItem { text-align: left; margin: 16px 0; }
 .reviewItem h3 { font-size: 16px; margin: 0 0 6px; }
 .reviewPassage { text-align: left; background: var(--card); border-radius: 14px; padding: 14px 16px; line-height: 1.7; margin-bottom: 10px; }
+
+/* ===== 我的弱項分析 ===== */
+.gCat.weakA { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.wCard { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; font-size: 15px; line-height: 1.6; }
+.wCard h4, .wHead { margin: 0 0 8px; font-size: 16px; color: #ea580c; }
+.wHead { margin: 16px 2px 8px; }
+.wCard table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.wCard th, .wCard td { border: 1px solid var(--gray); padding: 6px; text-align: left; vertical-align: top; }
+.wCard th { background: var(--bg); }
+.wCard small, .note small { color: var(--muted); }
+.wTrend { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.wTrend span { width: 56px; font-size: 14px; color: var(--muted); }
+.wTrend b { width: 26px; text-align: right; }
+.wSub { font-size: 12px; color: var(--muted); margin: 0 0 4px 64px; }
+.wBar { flex: 1; height: 10px; background: var(--gray); border-radius: 6px; overflow: hidden; }
+.wBar i { display: block; height: 100%; background: #f97316; border-radius: 6px; }
+.wBar.small { flex: none; width: 100%; height: 6px; margin-top: 8px; }
+.wTip { margin: 10px 0 0; font-size: 14px; }
+.wItem summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wItem summary::after { margin-left: auto; }
+.wRank { width: 26px; height: 26px; border-radius: 50%; background: #f97316; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.wTitle { flex: 1; min-width: 0; }
+.wRep { font-style: normal; font-size: 11px; background: #dc2626; color: #fff; border-radius: 8px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+.wCount { font-size: 13px; color: var(--muted); font-weight: 600; }
+.wHits { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.wHits span { background: var(--bg); border-radius: 8px; padding: 3px 8px; font-size: 13px; }
+.eye { background: #fff7ed; color: #9a3412; border-left: 4px solid #f97316; padding: 8px 10px; border-radius: 6px; font-weight: 600; margin-bottom: 8px; }
+.wNow { color: #dc2626; font-size: 14px; }
+.wBtns { display: flex; gap: 8px; margin-top: 10px; }
+.wBtns button { flex: 1; border: 0; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.wPractice { background: #f97316; color: #fff; }
+.wNote { background: #ede9fe; color: #6d28d9; }
+@media (prefers-color-scheme: dark) {
+  .eye { background: #431407; color: #fed7aa; }
+  .wNote { background: #3b0764; color: #ddd6fe; }
+  .wCard h4, .wHead { color: #fdba74; }
+}

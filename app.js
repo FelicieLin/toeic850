@@ -345,6 +345,11 @@ function renderGMenu() {
     b.onclick = () => startGrammar(pool, label);
     box.appendChild(b);
   };
+  const wb = document.createElement("button");
+  wb.className = "gCat wide weakA";
+  wb.innerHTML = `<b>📊 我的弱項分析</b><small>三回模擬考錯題排行・一眼判斷法・針對練習</small>`;
+  wb.onclick = openWeak;
+  box.appendChild(wb);
   const nb = document.createElement("button");
   nb.className = "gCat wide notes";
   nb.innerHTML = `<b>📘 文法重點筆記</b><small>${NOTES.length} 篇：詞性與修飾、連接詞與介系詞、時態…</small>`;
@@ -378,7 +383,7 @@ function renderGMenu() {
 function startGrammar(pool, label) {
   const fresh = shuffle(pool.filter((g) => !state.gDone.includes(g.q)));
   const old = shuffle(pool.filter((g) => state.gDone.includes(g.q)));
-  gRun = { mode: "p5", items: [...fresh, ...old].slice(0, 10), i: 0, right: 0, label, picks: [] };
+  gRun = { mode: "p5", items: [...fresh, ...old].slice(0, 10), i: 0, right: 0, label, picks: [], pool };
   openGPlay();
 }
 function startPassage(p) {
@@ -526,15 +531,16 @@ $("gAgain").onclick = () => {
   if (gRun.mode === "p6") return startPassage(gRun.passage);
   const pool = gRun.label.includes("錯題") ? GRAMMAR.filter((g) => state.gWrong.includes(g.q))
     : gRun.label.includes("弱項") ? GRAMMAR.filter((g) => g.w)
-    : gRun.label.includes("綜合") ? GRAMMAR : GRAMMAR.filter((g) => g.c === gRun.label);
+    : gRun.label.includes("綜合") ? GRAMMAR : gRun.pool || GRAMMAR.filter((g) => g.c === gRun.label);
   if (pool.length === 0) return $("gBack").onclick();
   startGrammar(pool, gRun.label);
 };
 // ===== 文法重點筆記 =====
 let notesFrom = null; // 從哪裡打開筆記（menu 或 play），關閉時回到原處
 function openNotes(cat) {
-  notesFrom = $("gPlay").hidden ? "menu" : "play";
+  notesFrom = !$("gWeak").hidden ? "weak" : $("gPlay").hidden ? "menu" : "play";
   if (notesFrom === "play") gRun.scrollY = window.scrollY;
+  $("gWeak").hidden = true;
   $("gMenu").hidden = true;
   $("gPlay").hidden = true;
   $("gBottom").hidden = true;
@@ -558,9 +564,67 @@ $("gNotesBack").onclick = () => {
     $("gPlay").hidden = false;
     $("gBottom").hidden = false;
     window.scrollTo(0, gRun.scrollY || 0);
+  } else if (notesFrom === "weak") {
+    $("gWeak").hidden = false;
+    window.scrollTo(0, weakScrollY || 0);
   } else {
     $("gMenu").hidden = false;
   }
+};
+
+// ===== 我的弱項分析 =====
+let weakScrollY = 0;
+const weakTotal = (w) => Object.values(w.hits).reduce((s, a) => s + a.length, 0);
+function openWeak() {
+  $("gMenu").hidden = true;
+  $("gWeak").hidden = false;
+  const body = $("gWeakBody");
+  const maxT = Math.max(...TESTS.map((t) => t.p5 + t.p6));
+  let html = `<div class="wCard"><h4>📉 三回錯題數</h4>` +
+    TESTS.map((t) => {
+      const n = t.p5 + t.p6;
+      return `<div class="wTrend"><span>${t.name}</span><div class="wBar"><i style="width:${(n / maxT) * 100}%"></i></div><b>${n}</b></div>` +
+        `<div class="wSub">Part 5 錯 ${t.p5}／30・Part 6 錯 ${t.p6}／16</div>`;
+    }).join("") +
+    `<p class="wTip">✅ 錯題從 28 → 27 → 21，Part 6 進步最多。<br>⚠️ <b>分詞</b>和<b>句子插入題</b>三回都有錯，最需要加強。</p></div>`;
+  html += `<div class="wCard"><h4>⚡ 一眼判斷：先看選項決定題型</h4>${WEAK_FLOW}</div>`;
+  html += `<h4 class="wHead">🏆 弱項排行（點開看判斷法）</h4>`;
+  body.innerHTML = html;
+
+  const sorted = [...WEAK].sort((a, b) => weakTotal(b) - weakTotal(a));
+  const max = weakTotal(sorted[0]);
+  sorted.forEach((w, i) => {
+    const total = weakTotal(w);
+    const pool = GRAMMAR.filter((g) => w.cats.includes(g.c));
+    const nowWrong = pool.filter((g) => state.gWrong.includes(g.q)).length;
+    const repeat = Object.keys(w.hits).length === 3;
+    const d = document.createElement("details");
+    d.className = "note wItem";
+    d.innerHTML =
+      `<summary><span class="wRank">${i + 1}</span><span class="wTitle">${w.t}${repeat ? ' <em class="wRep">三回都錯</em>' : ""}</span>` +
+      `<span class="wCount">錯 ${total} 題</span><div class="wBar small"><i style="width:${(total / max) * 100}%"></i></div></summary>` +
+      `<div class="body"><div class="wHits">` +
+      Object.entries(w.hits).map(([t, a]) => `<span><b>${t}</b> ${a.join(", ")}</span>`).join("") +
+      `</div>${w.h}` +
+      (nowWrong ? `<p class="wNow">📱 APP 練習中，這類目前還有 <b>${nowWrong}</b> 題答錯沒複習</p>` : "") +
+      `<div class="wBtns"><button class="wPractice">▶ 練這個弱項</button><button class="wNote">📘 看筆記</button></div></div>`;
+    d.querySelector(".wNote").onclick = () => { weakScrollY = window.scrollY; openNotes(w.note); };
+    d.querySelector(".wPractice").onclick = () => {
+      $("gWeak").hidden = true;
+      if (w.p6) {
+        const ps = PASSAGES.filter((p) => p.w);
+        startPassage(ps[Math.floor(Math.random() * ps.length)]);
+      } else {
+        startGrammar(pool, "📊 " + w.t);
+      }
+    };
+    body.appendChild(d);
+  });
+  window.scrollTo(0, Math.max(0, $("gWeak").getBoundingClientRect().top + window.scrollY - 50));
+}
+$("gWeakBack").onclick = () => {
+  $("gWeak").hidden = true;
+  $("gMenu").hidden = false;
 };
 
 $("gBack").onclick = $("gQuit").onclick = () => {
@@ -568,6 +632,7 @@ $("gBack").onclick = $("gQuit").onclick = () => {
   $("gResult").hidden = true;
   $("gBottom").hidden = true;
   $("gNotes").hidden = true;
+  $("gWeak").hidden = true;
   $("gMenu").hidden = false;
   renderGMenu();
 };
