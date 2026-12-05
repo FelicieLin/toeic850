@@ -108,6 +108,10 @@ const NOTES = [
 <tr><td>at the moment、currently、now</td><td>現在進行式</td></tr>
 <tr><td>when + 過去式（被打斷）</td><td>過去進行式</td></tr>
 </table>
+<p>⭐ <b>Part 6 的時態題，空格所在的句子常常沒有時間線索</b>，要往前後句找：<br>
+・後一句說「大家現在應該已經看過了」→ 寄出是已完成的事 → <b>has sent</b><br>
+・後一句說「從現在到 12 月 26 日，只要加油…」→ 活動正在進行 → <b>is offering</b><br>
+・後一句說「從下週一開始」→ 未來式</p>
 
 <h4>時間／條件子句用現在式代替未來式</h4>
 <p>If the shipment <b>does not arrive</b> by Thursday…（不是 will not arrive）</p>
@@ -188,6 +192,20 @@ const NOTES = [
 <li>兩者：one…the other／三者以上：one…another／Some…others…</li>
 </ul>` },
 
+  { c: "數量詞", t: "數量詞與可數／不可數名詞", h: `
+<table>
+<tr><th>後面接</th><th>數量詞</th></tr>
+<tr><td>可數名詞<b>單數</b></td><td>each、every、another、either、neither、a／an</td></tr>
+<tr><td>可數名詞<b>複數</b></td><td>a few、few、many、several、both、a number of</td></tr>
+<tr><td><b>不可數</b>名詞</td><td>a little、little、much、a great deal of、an amount of</td></tr>
+<tr><td>都可以</td><td>any、some、all、most、a lot of、plenty of、no</td></tr>
+</table>
+<h4>肯定 vs 否定</h4>
+<ul><li><b>a few／a little</b>：有一些（肯定）</li><li><b>few／little</b>：幾乎沒有（否定）</li><li><b>any</b>：任何（feel free to ask <b>any</b> questions）</li></ul>
+<h4>常考的不可數名詞（不能加 s、不能接 a）</h4>
+<p>information、equipment、furniture、luggage、baggage、advice、feedback、merchandise、machinery、shipping、packaging、mail</p>
+<p>⚠️ 同一個字，可數與不可數意思不同：shipment（一批貨，可數）vs shipping（運送，不可數）；manufacturer（製造商，可數）vs manufacturing（製造業，不可數）</p>` },
+
   { c: "比較", t: "比較級與最高級", h: `
 <ul>
 <li><b>as + 原級 + as</b>：not as complicated <b>as</b>／twice <b>as fast as</b></li>
@@ -196,7 +214,14 @@ const NOTES = [
 <li><b>The + 比較級…, the + 比較級…</b>：越…就越… → The earlier…, the sooner…</li>
 </ul>
 <h4>修飾比較級</h4>
-<p>✅ much／even／far／still／a lot + 比較級<br>❌ very + 比較級（very 只能修飾原級）</p>` },
+<p>✅ much／even／far／still／a lot + 比較級<br>❌ very + 比較級</p>
+<h4>修飾最高級</h4>
+<p>✅ <b>the very</b> + 最高級：the <b>very</b> latest news、the <b>very</b> best<br>✅ by far + the 最高級：by far the largest</p>
+<table>
+<tr><th></th><th>原級</th><th>比較級</th><th>最高級</th></tr>
+<tr><td>very</td><td>✅ very fast</td><td>❌</td><td>✅ the very fastest</td></tr>
+<tr><td>much／far</td><td>❌</td><td>✅ much faster</td><td>✅ by far the fastest</td></tr>
+</table>` },
 
   { c: "假設倒裝", t: "假設語氣與倒裝", h: `
 <table>
@@ -254,7 +279,8 @@ const NOTES = [
 <tr><td>補充</td><td>In addition、Moreover、Furthermore、Also</td></tr>
 <tr><td>否則</td><td>Otherwise（如果不這樣做）</td></tr>
 <tr><td>相似</td><td>Likewise、Similarly</td></tr>
-<tr><td>舉例、具體說明</td><td>For example、For instance、Specifically</td></tr>
+<tr><td>舉例、具體說明</td><td>For example、For instance、Specifically、<b>In particular</b>（尤其是）</td></tr>
+<tr><td>方法</td><td>In this way（用這種方式；前面要先提到一個做法）</td></tr>
 <tr><td>時間順序</td><td>Afterward、Thereafter、Meanwhile</td></tr>
 </table>
 <h4>判斷步驟</h4>
