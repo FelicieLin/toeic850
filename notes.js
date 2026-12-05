@@ -54,7 +54,12 @@ const NOTES = [
 <tr><td>主詞 + 動詞 + 受詞 + ____</td><td>副詞</td><td>Please read the instructions <b>carefully</b>.</td></tr>
 <tr><td>be + ____ + 形容詞／p.p.</td><td>副詞</td><td>The board was <b>particularly</b> impressed.</td></tr>
 <tr><td>be／seem／remain + ____</td><td>形容詞</td><td>Prices will remain <b>stable</b>.</td></tr>
+<tr><td>助動詞（can、will、should…）+ ____ + 原形動詞</td><td>副詞</td><td>suppliers who can <b>affordably</b> produce parts</td></tr>
+<tr><td>主詞 + ____ + 受詞（句子沒有動詞）</td><td>動詞</td><td>The team <b>assembled</b> to finalize the ad.</td></tr>
+<tr><td>形容詞 + ____／介系詞 + ____</td><td>名詞</td><td>considerable <b>expertise</b>／with <b>regret</b></td></tr>
 </table>
+<h4>人 vs 抽象名詞</h4>
+<p>兩個名詞選項時：<b>expert、consultant、coordinator</b>（人，可數，單數前面要有 a/the）vs <b>expertise、consultation、coordination</b>（事，不可數）。<br>前面沒有 a/the，或語意是「能力、程度、過程」→ 選抽象名詞。</p>
 <p>⚠️ 連綴動詞和空格中間可以夾副詞，空格還是填形容詞：<br>It was not financially <b>feasible</b>.（was + not financially + <b>形容詞</b>）</p>
 <p>💡 更完整的修飾規則請看「詞性與修飾關係（總整理）」。</p>` },
 
@@ -121,6 +126,16 @@ const NOTES = [
 <li><b>-ing（現在分詞）</b>：主動、「正在…」→ the <b>rising</b> costs</li>
 <li><b>-ed（過去分詞）</b>：被動、「被…的」→ the <b>attached</b> documents、the <b>proposed</b> budget</li>
 </ul>
+
+<h4>⭐ 放在名詞「後面」的分詞片語（最常錯）</h4>
+<p>句子已經有主要動詞時，名詞後面的空格<b>不能再放動詞</b>，要用分詞片語修飾前面的名詞（＝省略了 which is / who are）。</p>
+<table>
+<tr><th>名詞和動詞的關係</th><th>用</th><th>例子</th></tr>
+<tr><td>名詞「被」做（後面常有 by，或沒有受詞）</td><td>p.p.</td><td>The headset <b>demonstrated</b> by Smartcom <u>will go</u> on sale.<br>each item <b>ordered</b> online</td></tr>
+<tr><td>名詞「主動」做（後面有受詞）</td><td>V-ing</td><td>an invoice <b>totaling</b> $480<br>Visitors <b>entering</b> the museum <u>must</u>…</td></tr>
+</table>
+<p>💡 三步驟：①先找句子的主要動詞（底線）②空格是不是在修飾前面的名詞 ③名詞自己做 → -ing，被做 → p.p.</p>
+<p>⚠️ 及物動詞（total、enter、demonstrate）的 p.p. 後面不能再接受詞：❌ an invoice totaled $480</p>
 
 <h4>情緒動詞</h4>
 <ul>
