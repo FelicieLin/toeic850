@@ -168,6 +168,7 @@ button { font-family: inherit; cursor: pointer; }
 .gCat.wide small { color: rgba(255,255,255,.8); }
 .gCat.p6 { background: #0f766e; }
 .gCat.wrongs { grid-column: span 2; border: 2px solid #f43f5e; }
+.gCat.weak { border: 2px solid #f59e0b; }
 .gCat:disabled { opacity: .45; }
 .gTop { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .gTag { margin-left: auto; background: var(--gray); color: var(--text); border-radius: 99px; padding: 3px 10px; font-size: 12px; }

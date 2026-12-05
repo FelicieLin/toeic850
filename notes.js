@@ -223,7 +223,36 @@ const NOTES = [
 <h4>意思不同的動詞</h4>
 <ul><li>stop <b>V-ing</b>：停止做／stop <b>to V</b>：停下來去做</li><li>used to + 原形：過去常常／be used to + V-ing：習慣於</li></ul>
 <h4>被動 + to V</h4>
-<p>be encouraged／required／asked／expected／scheduled／supposed + <b>to V</b></p>` },
+<p>be encouraged／required／asked／expected／scheduled／supposed + <b>to V</b></p>
+<h4>動詞 + 人 + to V（advise vs suggest）</h4>
+<p>advise／ask／encourage／require／allow／expect／remind + <b>人 + to V</b><br>例：The doctor <b>advises</b> patients <b>to drink</b> water.</p>
+<p>⚠️ suggest 中文也是「建議」，但<b>不能</b>接「人 + to V」：<br>✅ suggest <b>drinking</b>…／✅ suggest <b>that</b> patients (should) drink…<br>❌ suggest patients to drink…／❌ suggest to drink…</p>
+<h4>對稱結構</h4>
+<p>and／or 前後的形式要一致：are expected <b>to cooperate</b> and <b>to refrain</b> from…</p>` },
+
+  { c: "連接副詞", t: "連接副詞與 Part 6 句子插入題", h: `
+<p>連接副詞放在<b>句首、後面接逗號</b>，連接「兩個句子」的關係。它是副詞，不能像連接詞一樣把兩個子句接成一句。</p>
+<table>
+<tr><th>關係</th><th>常考字</th></tr>
+<tr><td>對比、轉折</td><td>However、On the other hand、Nevertheless、Even so</td></tr>
+<tr><td>因果</td><td>Therefore、As a result、Consequently、Thus</td></tr>
+<tr><td>補充</td><td>In addition、Moreover、Furthermore、Also</td></tr>
+<tr><td>否則</td><td>Otherwise（如果不這樣做）</td></tr>
+<tr><td>相似</td><td>Likewise、Similarly</td></tr>
+<tr><td>舉例、具體說明</td><td>For example、For instance、Specifically</td></tr>
+<tr><td>時間順序</td><td>Afterward、Thereafter、Meanwhile</td></tr>
+</table>
+<h4>判斷步驟</h4>
+<ol><li>只讀空格<b>前一句和後一句</b>。</li><li>判斷兩句是正↔反、因→果、補充，還是「沒做到的後果」。</li><li>再對照表格選字。</li></ol>
+<h4>Part 6 句子插入題技巧</h4>
+<ul>
+<li>找前後句的<b>關鍵字</b>：代名詞（it、them、this）一定要有前面可以指的對象。</li>
+<li>選項開頭的轉折詞（However、Otherwise）要和前一句的邏輯相符。</li>
+<li>刪去和全文<b>矛盾</b>的選項，例如展店新聞裡出現「已歇業」。</li>
+<li>注意<b>寄件人身分</b>：公司內部通知不會出現「感謝您選擇本公司」這種對客戶說的話。</li>
+</ul>
+<h4>容易混淆</h4>
+<ul><li>shortly <b>thereafter</b>（在那之後不久）／shortly <b>before</b>（在那之前不久）</li><li>Otherwise（否則）≠ On the other hand（另一方面）</li></ul>` },
 
   { c: "字彙", t: "字彙題技巧與常考搭配", h: `
 <p>字彙題的四個選項詞性相同，要靠<b>語意和固定搭配</b>判斷。很多陷阱是字形相近的字。</p>

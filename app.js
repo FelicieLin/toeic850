@@ -356,12 +356,14 @@ function renderGMenu() {
     return d >= pool.length ? `${pool.length} 題・全部做過 ✓` : `已做 ${d} / ${pool.length} 題`;
   };
   add("🎲 綜合練習", `每回 10 題，先出沒做過的・${doneTxt(GRAMMAR)}`, GRAMMAR, "wide");
+  const weakPool = GRAMMAR.filter((g) => g.w);
+  add("🎯 我的弱項加強", `依模擬考錯題設計・${doneTxt(weakPool)}`, weakPool, "wide weak");
   const wrongPool = GRAMMAR.filter((g) => state.gWrong.includes(g.q));
   add("❌ 錯題複習", wrongPool.length ? `${wrongPool.length} 題答錯過，答對就會移除` : "目前沒有錯題", wrongPool, "wrongs");
   PASSAGES.forEach((p) => {
     const b = document.createElement("button");
-    b.className = "gCat wide p6";
-    b.innerHTML = `<b>📄 Part 6：${p.title}</b><small>短文填空 ${p.qs.length} 題（含句子插入題）</small>`;
+    b.className = "gCat wide p6" + (p.w ? " weak" : "");
+    b.innerHTML = `<b>${p.w ? "🎯" : "📄"} Part 6：${p.title}</b><small>短文填空 ${p.qs.length} 題（含句子插入題）</small>`;
     b.onclick = () => startPassage(p);
     box.appendChild(b);
   });
@@ -523,6 +525,7 @@ $("gNext").onclick = () => {
 $("gAgain").onclick = () => {
   if (gRun.mode === "p6") return startPassage(gRun.passage);
   const pool = gRun.label.includes("錯題") ? GRAMMAR.filter((g) => state.gWrong.includes(g.q))
+    : gRun.label.includes("弱項") ? GRAMMAR.filter((g) => g.w)
     : gRun.label.includes("綜合") ? GRAMMAR : GRAMMAR.filter((g) => g.c === gRun.label);
   if (pool.length === 0) return $("gBack").onclick();
   startGrammar(pool, gRun.label);
