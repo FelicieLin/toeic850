@@ -1,6 +1,6 @@
 // ===== 學習進度（存在手機瀏覽器裡） =====
 const STORE_KEY = "toeic850-progress";
-let state = { known: [], star: [], levels: {}, listen: true, gWrong: [] };
+let state = { known: [], star: [], levels: {}, listen: true, gWrong: [], gDone: [] };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY));
   if (saved) state = { ...state, ...saved };
@@ -350,7 +350,12 @@ function renderGMenu() {
   nb.innerHTML = `<b>📘 文法重點筆記</b><small>${NOTES.length} 篇：詞性與修飾、連接詞與介系詞、時態…</small>`;
   nb.onclick = () => openNotes();
   box.appendChild(nb);
-  add("🎲 綜合練習", `從全部 ${GRAMMAR.length} 題隨機抽 10 題`, GRAMMAR, "wide");
+  const doneOf = (pool) => pool.filter((g) => state.gDone.includes(g.q)).length;
+  const doneTxt = (pool) => {
+    const d = doneOf(pool);
+    return d >= pool.length ? `${pool.length} 題・全部做過 ✓` : `已做 ${d} / ${pool.length} 題`;
+  };
+  add("🎲 綜合練習", `每回 10 題，先出沒做過的・${doneTxt(GRAMMAR)}`, GRAMMAR, "wide");
   const wrongPool = GRAMMAR.filter((g) => state.gWrong.includes(g.q));
   add("❌ 錯題複習", wrongPool.length ? `${wrongPool.length} 題答錯過，答對就會移除` : "目前沒有錯題", wrongPool, "wrongs");
   PASSAGES.forEach((p) => {
@@ -362,13 +367,16 @@ function renderGMenu() {
   });
   G_CATS.forEach((c) => {
     const pool = GRAMMAR.filter((g) => g.c === c);
-    add(c, `${pool.length} 題`, pool);
+    add(c, doneTxt(pool), pool);
   });
 }
 
 // Part 5：一回抽 10 題；Part 6：一篇文章 4 題
+// 先抽還沒做過的題目，不夠 10 題才補做過的，這樣每題都輪得到
 function startGrammar(pool, label) {
-  gRun = { mode: "p5", items: shuffle(pool).slice(0, 10), i: 0, right: 0, label, picks: [] };
+  const fresh = shuffle(pool.filter((g) => !state.gDone.includes(g.q)));
+  const old = shuffle(pool.filter((g) => state.gDone.includes(g.q)));
+  gRun = { mode: "p5", items: [...fresh, ...old].slice(0, 10), i: 0, right: 0, label, picks: [] };
   openGPlay();
 }
 function startPassage(p) {
@@ -453,6 +461,7 @@ function answerG(pos) {
     const wi = state.gWrong.indexOf(item.q);
     if (ok && wi > -1) state.gWrong.splice(wi, 1); // 錯題答對就移除
     if (!ok && wi === -1) state.gWrong.push(item.q);
+    if (!state.gDone.includes(item.q)) state.gDone.push(item.q);
     save();
     $("gQ").innerHTML = item.q.replace("____", `<span class="fill ${ok ? "ok" : "bad"}">${item.o[item.a][0]}</span>`);
     $("gZh").textContent = item.zh;
