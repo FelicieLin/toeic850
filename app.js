@@ -82,12 +82,12 @@ function showCard() {
     $("btnStar").textContent = "☆";
     return;
   }
-  const [en, p, zh, ex] = deck[pos];
+  const [en, p, zh, ex, exZh] = deck[pos];
   $("cWord").textContent = en;
   card.querySelector(".hint").textContent = "點一下看解釋";
   $("cPos").textContent = p;
   $("cMeaning").textContent = zh;
-  $("cExample").textContent = ex;
+  $("cExample").textContent = exZh ? `${ex}\n${exZh}` : ex;
   $("cCounter").textContent = `${pos + 1} / ${deck.length}`;
   $("btnStar").textContent = state.star.includes(en) ? "⭐" : "☆";
 }
@@ -273,13 +273,13 @@ function answerQ(idx) {
     // 這關後面再考一次（換成看英文選中文）
     play.queue.push({ w: q.w, t: 1 });
   }
-  const [en, p, zh, ex] = q.w;
+  const [en, p, zh, ex, exZh] = q.w;
   const t = $("pFbTitle");
   t.textContent = ok ? "答對了！🎉" : idx === -1 ? "沒關係，記一下 👇" : "答錯了，這題等一下會再考";
   t.className = "fbTitle " + (ok ? "ok" : "bad");
   $("pFbEn").textContent = en;
   $("pFbZh").textContent = `${p} ${zh}`;
-  $("pFbEx").textContent = ex;
+  $("pFbEx").textContent = exZh ? `${ex}\n${exZh}` : ex;
   $("pUnsure").hidden = true;
   $("pFeedback").hidden = false;
   $("pHeart").className = "heart" + (state.star.includes(en) ? " on" : "");

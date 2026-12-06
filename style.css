@@ -65,7 +65,7 @@ main { max-width: 520px; margin: 0 auto; padding: 16px; }
 .hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
 .pos { color: var(--blue); font-weight: 600; }
 .meaning { font-size: 24px; font-weight: 600; margin: 8px 0 14px; }
-.example { color: var(--muted); font-size: 15px; line-height: 1.5; font-style: italic; }
+.example { color: var(--muted); font-size: 15px; line-height: 1.5; font-style: italic; white-space: pre-line; }
 .counter { text-align: center; color: var(--muted); font-size: 13px; margin: 10px 0; }
 
 .actions { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
@@ -150,7 +150,7 @@ button { font-family: inherit; cursor: pointer; }
 .fbWord { font-size: 24px; font-weight: 700; }
 .miniSpeak { border: 0; background: none; font-size: 20px; }
 .fbZh { font-size: 18px; margin: 4px 0; }
-.fbEx { color: var(--muted); font-size: 14px; font-style: italic; }
+.fbEx { color: var(--muted); font-size: 14px; font-style: italic; white-space: pre-line; }
 
 .result { text-align: center; padding-top: 30px; }
 .result[hidden] { display: none; }

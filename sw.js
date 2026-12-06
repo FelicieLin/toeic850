@@ -1,5 +1,5 @@
 // 讓 APP 離線也能開。改了程式後，把 v1 改成 v2、v3… 手機才會抓到新版
-const CACHE = "toeic850-v14";
+const CACHE = "toeic850-v15";
 const FILES = ["./", "index.html", "style.css", "app.js", "words.js", "grammar.js", "grammar2.js", "grammar3.js", "grammar4.js", "grammar5.js", "grammar6.js", "grammar7.js", "weak.js", "notes.js", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

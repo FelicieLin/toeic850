@@ -44,7 +44,7 @@ const GRAMMAR = [
   { c: "時態語態", q: "The quarterly report ____ to all shareholders last Friday.",
     zh: "季報已在上週五＿＿＿所有股東。",
     o: [["was sent", "被寄送（過去式被動）"], ["sent", "寄送（過去式；過去分詞）"], ["is sending", "正在寄送（現在進行式）"], ["has sent", "已寄送（現在完成式）"]], a: 0,
-    why: "主詞 report（報告）是「被寄送」的，要用被動語態；時間是 last Friday（過去），所以選過去式被動 (A) was sent。(B)(C)(D) 都是主動，報告不會自己寄東西；(D) 現在完成式也不能和 last Friday 這種明確的過去時間連用。" },
+    why: "主詞 report（報告）是「被寄送」的，要用被動語態；時間是 last Friday（過去），所以要用過去式被動，選 (A) was sent。(B)(C)(D) 都是主動，報告不會自己寄東西；(D) 現在完成式也不能和 last Friday 這種明確的過去時間連用。" },
   { c: "時態語態", q: "Mr. Park ____ for the company for over ten years before he retired in 2020.",
     zh: "朴先生在 2020 年退休前，已經在公司＿＿＿超過十年。",
     o: [["works", "工作（現在式第三人稱單數）"], ["will work", "將會工作（未來式）"], ["had worked", "當時已工作了（過去完成式）"], ["has worked", "已工作了（現在完成式）"]], a: 2,
