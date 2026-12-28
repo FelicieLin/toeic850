@@ -263,6 +263,7 @@ const NOTES = [
 <tr><th>後面接 V-ing</th><th>後面接 to V</th></tr>
 <tr><td>suggest（建議）、consider（考慮）、avoid（避免）、recommend（建議）、finish（完成）、postpone（延後）、mind（介意）、appreciate（感激）</td><td>decide（決定）、agree（同意）、plan（計畫）、hope（希望）、intend（打算）、fail（未能）、want（想要）、expect（預期）</td></tr>
 </table>
+<p>⚠️ require（需要）、involve（包含；需要）直接接動作時用 <b>V-ing</b>：The job requires <b>traveling</b>. <small>（這份工作需要出差。）</small><br>require 後面有「人」才用 to V：require staff <b>to travel</b> <small>（要求員工出差）</small></p>
 <h4>to 是介系詞 → 接 V-ing</h4>
 <p>look forward to（期待）／be committed to（致力於）／be dedicated to（專注於）／be used to（習慣於）／object to（反對）+ <b>V-ing</b><br>例：We look forward to <b>meeting</b> you. <small>（我們期待與您見面。）</small></p>
 <h4>意思不同的動詞</h4>
@@ -309,12 +310,28 @@ const NOTES = [
 <li>extensive（廣泛的；大規模的）／expensive（昂貴的）</li>
 <li>oversee（監督）／overlook（忽略；俯瞰）</li>
 <li>competition（競爭；比賽）／completion（完成）</li>
+<li>sensible（明智的）／sensitive（敏感的）<br>例：a <b>sensible</b> decision <small>（明智的決定）</small>／<b>sensitive</b> information <small>（敏感資料）</small></li>
 </ul>
 <h4>固定搭配</h4>
 <ul>
+<li>be <b>eligible for</b> + 名詞（有資格…）／be <b>entitled to</b> + 名詞（享有…的權利）：看後面是 for 還是 to</li>
+<li>the <b>position</b> of + 職稱（…的職位）、<b>effective</b> + 日期（自…起生效）</li>
 <li>take effect（生效）、out of stock（缺貨）、proof of purchase（購買證明）</li>
 <li>terms and conditions（條款）、production capacity（產能）、budget constraints（預算限制）</li>
 <li>comply with（遵守）、refrain from（避免；克制不做）、be compatible with（與…相容）、be based on（以…為基礎）、be responsible for（負責）</li>
 <li>within walking distance of（在…步行可到的距離內）、upon completion of（一完成…就）、apologize for the inconvenience（對造成的不便致歉）</li>
 </ul>` },
+  { c: "閱讀測驗", t: "Part 7 閱讀測驗技巧", h: `
+<p>先看<b>題目</b>，再帶著關鍵字回文章找答案。題目順序通常和文章順序差不多。</p>
+<table>
+<tr><th>題目長這樣</th><th>題型</th><th>怎麼找</th></tr>
+<tr><td>What is the purpose…?<br><small>目的是什麼？</small><br>What is the notice about?<br><small>公告在講什麼？</small></td><td>主旨題</td><td>看<b>標題、主旨欄和第一段</b></td></tr>
+<tr><td>What / When / Who…?<br><small>什麼／何時／誰？</small></td><td>細節題</td><td>用題目的關鍵字找到那一句</td></tr>
+<tr><td>What is <b>NOT</b>…?<br><small>哪一個「不」是…？</small></td><td>NOT 題</td><td>把文章有提到的選項<b>刪掉</b>，剩下的就是答案</td></tr>
+<tr><td>Besides / Apart from…, what…?<br><small>除了…之外，還有什麼？</small></td><td>補充題</td><td>找 <b>In addition、also</b>（此外、也）後面</td></tr>
+<tr><td>The word "…" is closest in meaning to<br><small>這個字意思最接近…</small></td><td>同義字題</td><td>放回<b>原句</b>看意思，不要選最常見的意思</td></tr>
+</table>
+<h4>答案常常換句話說</h4>
+<p>unable to attend = cannot attend <small>（無法參加）</small><br>the entire supply was lost = all of it was destroyed <small>（全部都沒了）</small></p>
+<p>⚠️ 選項出現文章裡一模一樣的字，不一定是答案，要確認整句意思。</p>` },
 ];

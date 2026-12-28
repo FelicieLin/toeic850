@@ -368,7 +368,9 @@ function renderGMenu() {
   PASSAGES.forEach((p) => {
     const b = document.createElement("button");
     b.className = "gCat wide p6" + (p.w ? " weak" : "");
-    b.innerHTML = `<b>${p.w ? "🎯" : "📄"} Part 6：${p.title}</b><small>短文填空 ${p.qs.length} 題（含句子插入題）</small>`;
+    b.innerHTML = p.p7
+      ? `<b>📖 Part 7：${p.title}</b><small>閱讀測驗 ${p.qs.length} 題</small>`
+      : `<b>${p.w ? "🎯" : "📄"} Part 6：${p.title}</b><small>短文填空 ${p.qs.length} 題（含句子插入題）</small>`;
     b.onclick = () => startPassage(p);
     box.appendChild(b);
   });
@@ -435,7 +437,7 @@ function showG() {
   const n = gRun.items.length;
   gRun.answered = false;
   $("gCount").textContent = `第 ${gRun.i + 1} / ${n} 題`;
-  $("gTag").textContent = gRun.mode === "p5" ? item.c : item.s ? "句子插入" : "Part 6";
+  $("gTag").textContent = gRun.mode === "p5" ? item.c : gRun.passage.p7 ? "Part 7" : item.s ? "句子插入" : "Part 6";
   $("gBar").style.width = (gRun.i / n) * 100 + "%";
   if (gRun.mode === "p5") {
     $("gPassage").hidden = true;
@@ -446,7 +448,7 @@ function showG() {
     pass.innerHTML = passageHTML(gRun.passage, gRun.picks, gRun.i, true);
     const cur = pass.querySelector(".blank.cur");
     if (cur) pass.scrollTop = cur.offsetTop - pass.offsetTop - 60;
-    $("gQ").textContent = item.s ? `選出最適合放進空格 (${gRun.i + 1}) 的句子` : `空格 (${gRun.i + 1}) 應填入：`;
+    $("gQ").textContent = item.q ? item.q : item.s ? `選出最適合放進空格 (${gRun.i + 1}) 的句子` : `空格 (${gRun.i + 1}) 應填入：`;
   }
   $("gZh").hidden = true;
   $("gWhy").hidden = true;
@@ -475,10 +477,15 @@ function answerG(pos) {
     $("gZh").hidden = false;
   } else {
     $("gPassage").innerHTML = passageHTML(gRun.passage, gRun.picks, -1, true);
+    if (item.zhq) {
+      $("gZh").textContent = item.zhq;
+      $("gZh").hidden = false;
+    }
   }
   $("gWhyText").textContent = item.why;
   // 有對應筆記的分類，顯示「看重點筆記」連結
-  const note = gRun.mode === "p5" ? NOTES.find((n) => n.c === item.c) : null;
+  const noteCat = gRun.mode === "p5" ? item.c : gRun.passage.p7 ? "閱讀測驗" : null;
+  const note = NOTES.find((n) => n.c === noteCat);
   $("gNoteLink").hidden = !note;
   if (note) {
     $("gNoteLink").textContent = `📘 看「${note.t}」重點筆記`;
@@ -495,7 +502,7 @@ function answerG(pos) {
 $("gToggle").onclick = () => {
   const hide = !$("gWhy").hidden;
   $("gWhy").hidden = hide;
-  if (gRun.mode === "p5") $("gZh").hidden = hide;
+  if (gRun.mode === "p5" || gRun.items[gRun.i].zhq) $("gZh").hidden = hide;
   [...$("gChoices").querySelectorAll("small")].forEach((s) => (s.style.display = hide ? "none" : ""));
   $("gToggle").textContent = hide ? "顯示詳解" : "隱藏詳解";
 };
@@ -520,7 +527,7 @@ $("gNext").onclick = () => {
     let html = `<div class="reviewPassage"><b>原文</b><br>${passageHTML(p, gRun.picks, -1, true)}</div>` +
       `<div class="reviewPassage"><b>中文翻譯</b><br>${zhPassage(p)}</div>`;
     p.qs.forEach((q, k) => {
-      html += `<div class="reviewItem"><h3>題目 ${k + 1}</h3><div class="opts" id="rv${k}"></div>` +
+      html += `<div class="reviewItem"><h3>題目 ${k + 1}</h3>${q.q ? `<p>${q.q}<br><small>${q.zhq}</small></p>` : ""}<div class="opts" id="rv${k}"></div>` +
         `<div class="whyBox"><div class="whyTitle">解說</div>${q.why}</div></div>`;
     });
     $("gReview").innerHTML = html;
